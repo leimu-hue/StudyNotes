@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "a233cc4241265aa6",
+        "id": "c1e4a2582cab27ef",
         "type": "tabs",
         "children": [
           {
-            "id": "1b397532d15afd80",
+            "id": "fbb064966a9567e3",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -196,12 +196,12 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "1d67f98efb634b36",
+  "active": "fbb064966a9567e3",
   "lastOpenFiles": [
+    "Books/Agent/AI-Agents-in-Depth-zh-CN.pdf",
     "Books",
     "README.md",
     "Books/Agent",
-    "Books/Agent/AI-Agents-in-Depth-zh-CN.pdf",
     "Web/构建工具/pnpm.md",
     "Web/React/新建 文本文档.txt",
     "Web/React/新建文件夹",
