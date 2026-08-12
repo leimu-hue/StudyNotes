@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "92aaf123d675451d",
+        "id": "a233cc4241265aa6",
         "type": "tabs",
         "children": [
           {
-            "id": "a65fde2318c78f94",
+            "id": "1b397532d15afd80",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Web/构建工具/pnpm.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "pnpm"
+              "title": "新标签页"
             }
           }
         ]
@@ -185,8 +181,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -203,9 +198,13 @@
   },
   "active": "1d67f98efb634b36",
   "lastOpenFiles": [
+    "Books",
+    "README.md",
+    "Books/Agent",
+    "Books/Agent/AI-Agents-in-Depth-zh-CN.pdf",
+    "Web/构建工具/pnpm.md",
     "Web/React/新建 文本文档.txt",
     "Web/React/新建文件夹",
-    "Web/构建工具/pnpm.md",
     "Web/构建工具",
     "Web/React",
     "Web",
