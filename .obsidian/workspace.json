@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "c1e4a2582cab27ef",
+        "id": "6012a996ed482e86",
         "type": "tabs",
         "children": [
           {
-            "id": "fbb064966a9567e3",
+            "id": "22cd752320055c63",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Web/React/react-components.md",
+                "mode": "preview",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "react-components"
             }
           }
         ]
@@ -95,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "欢迎.md",
+                "file": "Web/React/react-components.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -196,18 +200,52 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "fbb064966a9567e3",
+  "active": "22cd752320055c63",
   "lastOpenFiles": [
-    "Books/Agent/AI-Agents-in-Depth-zh-CN.pdf",
-    "Books",
-    "README.md",
-    "Books/Agent",
-    "Web/构建工具/pnpm.md",
-    "Web/React/新建 文本文档.txt",
-    "Web/React/新建文件夹",
-    "Web/构建工具",
-    "Web/React",
-    "Web",
-    "欢迎.md"
+    "Web/React/TanStack Query/使用文档.md",
+    "react-components.md",
+    "Web/React/diagrams/react-state-layers.svg",
+    "Web/React/diagrams/react-data-fetching.svg",
+    "Web/React/diagrams/react-component-tree.svg",
+    "Web/React/react-components.md",
+    "Web/React/notes",
+    "Web/React/diagrams",
+    "diagrams/react-state-layers.svg",
+    "diagrams/react-data-fetching.svg",
+    "diagrams/react-component-tree.svg",
+    "diagrams/export_svg.py",
+    "diagrams/react-data-fetching.html",
+    "diagrams/react-state-layers.html",
+    "diagrams/react-component-tree.html",
+    "diagrams",
+    "Web/React/TanStack Query/query-cache-lifecycle.html",
+    "diagram-design/skills/diagram-design/scripts/self_check.py",
+    "diagram-design/skills/diagram-design/scripts/mermaid_extract.py",
+    "diagram-design/skills/diagram-design/references/type-wardley.md",
+    "diagram-design/skills/diagram-design/references/type-venn.md",
+    "diagram-design/skills/diagram-design/references/type-uml-class.md",
+    "diagram-design/skills/diagram-design/references/type-treemap.md",
+    "diagram-design/skills/diagram-design/references/type-tree.md",
+    "diagram-design/skills/diagram-design/references/type-timeline.md",
+    "diagram-design/skills/diagram-design/references/type-swimlane.md",
+    "diagram-design/skills/diagram-design/references/type-story-map.md",
+    "diagram-design/skills/diagram-design/references/type-state.md",
+    "diagram-design/skills/diagram-design/references/type-sequence.md",
+    "diagram-design/skills/diagram-design/references/type-scatter.md",
+    "diagram-design/skills/diagram-design/references/type-sankey.md",
+    "diagram-design/skills/diagram-design/references/type-radar.md",
+    "diagram-design/skills/diagram-design/references/type-quadrant.md",
+    "diagram-design/skills/diagram-design/references/type-pyramid.md",
+    "diagram-design/skills/diagram-design/references/type-process.md",
+    "diagram-design/skills/diagram-design/references/type-polar.md",
+    "diagram-design/skills/diagram-design/references/type-org-chart.md",
+    "diagram-design/skills/diagram-design/references/type-nested.md",
+    "diagram-design/skills/diagram-design/references/type-medallion.md",
+    "diagram-design/skills/diagram-design/references/type-loop.md",
+    "diagram-design/skills/diagram-design/references/type-line.md",
+    "diagram-design/scripts/vendor/icons/tabler/world.svg",
+    "diagram-design/scripts/vendor/icons/tabler/world-www.svg",
+    "diagram-design/scripts/vendor/icons/tabler/world-cog.svg",
+    "diagram-design/scripts/vendor/icons/tabler/wall.svg"
   ]
 }
