@@ -11,14 +11,14 @@
             "id": "22cd752320055c63",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "markdown",
               "state": {
-                "aFile": "Web/React/react-components.md",
-                "bFile": "Web/React/react-components.md",
-                "aRef": ""
+                "file": "Web/React/React Compiler.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "diff",
-              "title": "Diff: react-components  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "React Compiler"
             }
           }
         ]
@@ -200,6 +200,7 @@
   },
   "active": "22cd752320055c63",
   "lastOpenFiles": [
+    "Web/React/React Compiler.md",
     "Web/React/TanStack Query/使用文档.md",
     "Web/React/react-components.md",
     "react-components.md",
