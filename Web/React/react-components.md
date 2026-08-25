@@ -152,6 +152,8 @@ function UserProfile({ id }) {
 }
 ```
 
+> 更完整的 TanStack Query 用法（Query Key、重要默认值 `staleTime` / `gcTime`、查询失效、Mutations 与乐观更新等）见 [`TanStack Query 使用文档`](TanStack%20Query/使用文档.md)。
+
 **选型建议**：个人 / 简单项目用 SWR；中大型、需分页 / 乐观更新 / 离线缓存用 React Query。**服务端状态 ≠ 客户端状态**，别把它塞进 Redux。
 
 ---
@@ -170,7 +172,7 @@ function UserProfile({ id }) {
 | L2 共享 | `useContext` + `useReducer` | 少量、低频更新的跨组件状态（主题、用户） |
 | L3 轻量 Store | **Zustand** / Jotai | 中等规模、避免 Context 重渲染 |
 | L4 范式化全局 | **Redux Toolkit** | 大型应用、需时间旅行 / 严格约束 |
-| L5 服务端状态 | **React Query / SWR** | 任何来自接口的数据（≠ 客户端状态） |
+| L5 服务端状态 | **React Query / SWR** | 任何来自接口的数据（≠ 客户端状态）。React Query 详解见 [`TanStack Query 使用文档`](TanStack%20Query/使用文档.md) |
 
 ```jsx
 // Zustand：极简全局 store
