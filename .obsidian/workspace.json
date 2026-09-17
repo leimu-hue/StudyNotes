@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Web/React/React Compiler.md",
+                "file": "Java/Reactive/Project Reactor.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "React Compiler"
+              "title": "Project Reactor"
             }
           }
         ]
@@ -200,6 +200,12 @@
   },
   "active": "22cd752320055c63",
   "lastOpenFiles": [
+    "Java/Reactive/Java Flow.md",
+    "README.md",
+    "Java/Java Flow.md",
+    "Java/Reactive/Project Reactor.md",
+    "Java/Reactive",
+    "Java",
     "Web/React/React Compiler.md",
     "Web/React/TanStack Query/使用文档.md",
     "Web/React/react-components.md",
@@ -218,8 +224,6 @@
     "diagrams/react-component-tree.html",
     "diagrams",
     "Web/React/TanStack Query/query-cache-lifecycle.html",
-    "diagram-design/skills/diagram-design/scripts/self_check.py",
-    "diagram-design/skills/diagram-design/scripts/mermaid_extract.py",
     "diagram-design/skills/diagram-design/references/type-wardley.md",
     "diagram-design/skills/diagram-design/references/type-venn.md",
     "diagram-design/skills/diagram-design/references/type-uml-class.md",
@@ -238,10 +242,6 @@
     "diagram-design/skills/diagram-design/references/type-process.md",
     "diagram-design/skills/diagram-design/references/type-polar.md",
     "diagram-design/skills/diagram-design/references/type-org-chart.md",
-    "diagram-design/skills/diagram-design/references/type-nested.md",
-    "diagram-design/skills/diagram-design/references/type-medallion.md",
-    "diagram-design/skills/diagram-design/references/type-loop.md",
-    "diagram-design/skills/diagram-design/references/type-line.md",
     "diagram-design/scripts/vendor/icons/tabler/world.svg",
     "diagram-design/scripts/vendor/icons/tabler/world-www.svg",
     "diagram-design/scripts/vendor/icons/tabler/world-cog.svg",
