@@ -99,6 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Java/Reactive/Project Reactor.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -117,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "欢迎.md",
+                "file": "Java/Reactive/Project Reactor.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -160,6 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "Java/Reactive/Project Reactor.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -198,12 +200,14 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "22cd752320055c63",
+  "active": "aa32b09129830cbb",
   "lastOpenFiles": [
+    "Java/Source/SubmissionPublisher.md",
     "Java/Reactive/Java Flow.md",
+    "Java/Source",
+    "Java/Reactive/Project Reactor.md",
     "README.md",
     "Java/Java Flow.md",
-    "Java/Reactive/Project Reactor.md",
     "Java/Reactive",
     "Java",
     "Web/React/React Compiler.md",
@@ -223,7 +227,6 @@
     "diagrams/react-state-layers.html",
     "diagrams/react-component-tree.html",
     "diagrams",
-    "Web/React/TanStack Query/query-cache-lifecycle.html",
     "diagram-design/skills/diagram-design/references/type-wardley.md",
     "diagram-design/skills/diagram-design/references/type-venn.md",
     "diagram-design/skills/diagram-design/references/type-uml-class.md",
@@ -241,7 +244,6 @@
     "diagram-design/skills/diagram-design/references/type-pyramid.md",
     "diagram-design/skills/diagram-design/references/type-process.md",
     "diagram-design/skills/diagram-design/references/type-polar.md",
-    "diagram-design/skills/diagram-design/references/type-org-chart.md",
     "diagram-design/scripts/vendor/icons/tabler/world.svg",
     "diagram-design/scripts/vendor/icons/tabler/world-www.svg",
     "diagram-design/scripts/vendor/icons/tabler/world-cog.svg",
