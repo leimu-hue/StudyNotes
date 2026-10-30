@@ -4,7 +4,6 @@ updated: 2026-10-30
 tags:
   - Java
   - Java28
-  - Value Objects
   - 结构化并发
 status: 进行中
 ---
