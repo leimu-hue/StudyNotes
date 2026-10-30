@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-10-30
 tags:
   - Java
   - Java25
@@ -83,6 +83,12 @@ static final Supplier<Config> CONFIG =
 
 - **紧凑对象头正式（JEP 519）**：`-XX:+UseCompactObjectHeaders`，降低对象内存开销。
 - **分代 Shenandoah 正式（JEP 521）**。
+- **KDF API 正式（JEP 510）**：密钥派生函数 API 转正（[24 为预览，JEP 478](<Java 24 Features.md#7-其他>)）。
 - **AOT 命令行优化（JEP 514）与 AOT 方法 profiling（性能剖析，JEP 515）**：与 `java -XX:AOTCache` / `-XX:AOTMode` 配套。
 - **JFR（Java Flight Recorder，低开销运行时诊断工具）增强**：CPU 时间采样（JEP 509）、协作采样（JEP 518）、方法耗时与追踪（JEP 520）。
 - 基本类型模式匹配第三轮预览（JEP 507）；Structured Concurrency 第五轮预览（JEP 505）；PEM 编码（密钥/证书常用的文本文件格式）预览（JEP 470）；移除 32 位 x86 架构支持（JEP 503）；Vector API 第十次孵化（JEP 508）。
+
+## 更新记录
+
+- 2026-09-28：初稿。
+- 2026-10-30：勘误（补 KDF API 正式 JEP 510）。

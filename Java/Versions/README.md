@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-10-30
 tags:
   - Java
   - 版本特性
@@ -10,6 +10,8 @@ status: 已完成
 # Java 版本特性总览
 
 此目录按 JDK 版本逐一整理每个版本新增的语言与平台特性，**一个版本一个文件**，每篇笔记均配有可运行的代码示例。JDK 自 9 起采用「每半年一个版本」的发布节奏，LTS（长期支持）版本为 8、11、17、21、25。
+
+当前覆盖 **JDK 8 ~ JDK 28**。其中 8~27 为已发布版本；28 尚未 GA（计划 2027-03-09），其笔记随官方 JEP 清单滚动更新，标注为「进行中」。
 
 ## 笔记目录
 
@@ -33,6 +35,9 @@ status: 已完成
 | 23 | 2024-09-17 | 否 | Markdown 文档注释 | [Java 23 Features](<Java 23 Features.md>) |
 | 24 | 2025-03-18 | 否 | Stream Gatherers 正式、Class-File API 正式 | [Java 24 Features](<Java 24 Features.md>) |
 | 25 | 2025-09-16 | 是 | 模块导入声明、紧凑源文件与实例 main 方法 | [Java 25 Features](<Java 25 Features.md>) |
+| 26 | 2026-03-17 | 否 | HTTP/3、AOT 对象缓存支持任意 GC、final 字段收紧 | [Java 26 Features](<Java 26 Features.md>) |
+| 27 | 2026-09-15 | 否 | G1 全环境默认、紧凑对象头默认、TLS 1.3 后量子混合密钥交换 | [Java 27 Features](<Java 27 Features.md>) |
+| 28 | 2027-03-09（计划） | 否 | Value Objects（预览）、结构化并发正式、内置 Simple JSON API（孵化）、AOT 代码编译 | [Java 28 Features](<Java 28 Features.md>) |
 
 ## 术语说明
 
@@ -49,3 +54,9 @@ status: 已完成
 | **GC**（Garbage Collection） | 垃圾收集：JVM 自动回收不再使用的内存，文中 ZGC、Shenandoah 都是具体的 GC 实现 |
 | **pinning（钉住）** | 虚拟线程阻塞时一直占用它借用的真实平台线程（载体线程），导致该线程无法去服务其他虚拟线程 |
 
+> 关于「预览」的一个常见误解：同一特性往往连续多轮预览（如结构化并发从 19 到 27 共七轮）。**轮次会变，API 也会随轮次改动**，所以看代码示例时必须先确认它属于哪一轮——本目录各篇笔记都在特性标题里标明了轮次。
+
+## 更新记录
+
+- 2026-09-28：建立目录，覆盖 JDK 8~25。
+- 2026-10-30：补齐 JDK 26、27、28 三篇（28 尚未 GA，标注「进行中」）；按 openjdk.org 官方 Features 清单对 8~25 全部笔记逐条勘误；统一全部笔记的「更新记录」为按日期升序的列表格式。

@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-10-30
 tags:
   - Java
   - Java19
@@ -18,6 +18,8 @@ status: 已完成
 ## 1. 虚拟线程（预览，JEP 425）
 
 由 JVM 调度、不占用平台线程的轻量级线程，让「每个任务一个线程」的同步阻塞风格回归。
+
+> 预览特性：编译与运行需加 `--enable-preview`。
 
 ```java
 // 创建并启动虚拟线程
@@ -45,6 +47,8 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 
 在模式中解构 record 的组件：
 
+> 预览特性：编译与运行需加 `--enable-preview`。
+
 ```java
 record Point(int x, int y) {}
 record Line(Point start, Point end) {}
@@ -63,4 +67,10 @@ static void print(Line line) {
 - Foreign Function & Memory API 首次预览（JEP 424，[22 正式](<Java 22 Features.md#3-foreign-function--memory-api正式jep-454>)）。
 - Structured Concurrency（结构化并发：子任务随父任务一起启动、取消、汇总）首次孵化（JEP 428）。
 - Pattern Matching for switch 第三轮预览（JEP 427）。
+- Vector API（向量运算 API）第四次孵化（JEP 426）。
 - JDK 移植到 Linux/RISC-V 硬件架构（JEP 422）。
+
+## 更新记录
+
+- 2026-09-28：初稿。
+- 2026-10-30：勘误（为虚拟线程 JEP 425 与 Record Patterns JEP 405 补 --enable-preview 提示；补 Vector API 第四次孵化 JEP 426）。

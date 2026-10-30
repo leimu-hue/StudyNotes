@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-10-30
 tags:
   - Java
   - Java23
@@ -55,6 +55,8 @@ String desc = switch (o) {
 };
 ```
 
+> 预览特性：编译与运行需加 `--enable-preview`。
+
 ## 3. 模块导入声明（预览，JEP 476）
 
 一次性导入模块导出的所有包，书写更简洁（[25 正式](<Java 25 Features.md#1-模块导入声明正式jep-511>)）。
@@ -67,9 +69,15 @@ class Demo {
 }
 ```
 
+> 预览特性：编译与运行需加 `--enable-preview`。
+
 ## 4. 其他
 
 - **ZGC 默认开启分代模式**（JEP 474；ZGC 是一款低延迟垃圾收集器），[非分代模式 24 移除](<Java 24 Features.md#7-其他>)。
 - **弃用 sun.misc.Unsafe 的内存访问方法**（JEP 471），为最终移除铺路。
 - Class-File API 第二轮预览（JEP 466）；Stream Gatherers 第二轮预览（JEP 473）；隐式声明类第三轮预览（JEP 477）；可变构造器第二轮预览（JEP 482）；Structured Concurrency / Scoped Values 第三轮预览（JEP 480 / 481）；Vector API 第八次孵化（JEP 469）。
 
+## 更新记录
+
+- 2026-09-28：初稿。
+- 2026-10-30：勘误（JEP 455 与 JEP 476 两处预览示例补 --enable-preview 提示，其余核对无需改动）。

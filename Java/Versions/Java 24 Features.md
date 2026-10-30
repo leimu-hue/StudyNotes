@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-10-30
 tags:
   - Java
   - Java24
@@ -86,6 +86,8 @@ void main() {
 }
 ```
 
+> 预览特性：编译与运行需加 `--enable-preview`。
+
 ## 6. AOT 类加载与链接（JEP 483）
 
 用 AOT（Ahead-Of-Time，提前编译，见[术语说明](<README.md#术语说明>)）把类加载/链接结果提前生成并缓存，缩短启动时间：
@@ -107,4 +109,10 @@ java -XX:AOTMode=auto -XX:AOTCache=app.cache MyApp
 - **移除非分代 ZGC**（JEP 490）：`-XX:+UseZGC` 只有分代模式。
 - 分代 Shenandoah（另一款低延迟垃圾收集器，JEP 404 起为实验特性）；紧凑对象头（缩小对象内存头，实验，JEP 450）——两项均在 [25 正式](<Java 25 Features.md#6-其他>)。
 - 量子抗性算法 ML-KEM / ML-DSA 正式（JEP 496 / 497）。
-- 限制 JNI（JEP 472）、KDF API 预览（JEP 478）、模块导入第二轮预览（JEP 494）、可变构造器第三轮预览（JEP 492）、Structured Concurrency 第四轮预览（JEP 499）、Vector API 第九次孵化（JEP 489）。
+- 限制 JNI（JEP 472）、KDF API 预览（JEP 478）、模块导入第二轮预览（JEP 494）、可变构造器第三轮预览（JEP 492）、Structured Concurrency 第四轮预览（JEP 499）、Scoped Values 第四轮预览（JEP 487）、基本类型模式匹配第二轮预览（JEP 488）、Vector API 第九次孵化（JEP 489）。
+- 移除 Windows 32 位 x86 移植（JEP 479）、弃用 32 位 x86 移植以便后续移除（JEP 501）；G1 屏障延迟展开（JEP 475）、无需 JMOD 即可链接运行时镜像（JEP 493）、使用 `sun.misc.Unsafe` 内存访问方法时发出警告（JEP 498）。
+
+## 更新记录
+
+- 2026-09-28：初稿。
+- 2026-10-30：勘误（补 JEP 487/488 两项预览特性与 475/479/493/498/501 五项缺失特性；紧凑源文件示例补 --enable-preview 提示）。

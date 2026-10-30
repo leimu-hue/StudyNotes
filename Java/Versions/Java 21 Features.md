@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-10-30
 tags:
   - Java
   - Java21
@@ -38,7 +38,7 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 - 不要用池化——虚拟线程按需创建，量级可达百万。
 
 ## 2. Pattern Matching for switch 正式（JEP 441）
-
+- 由 `&&` 改为 `when`: 为防止产生歧义，最终子句守卫改为使用 `when` 
 ```java
 static String objInfo(Object o) {
     return switch (o) {
@@ -70,7 +70,7 @@ static <T> T firstOf(Pair<T> pair) {
 
 - `SequencedCollection<E>`：新增 `getFirst` / `getLast` / `addFirst` / `addLast` / `removeFirst` / `removeLast` / `reversed`；`List`、`Deque` 直接继承它；
 - `SequencedSet<E> extends Set, SequencedCollection`：`LinkedHashSet` 直接实现，`SortedSet`（含 `TreeSet`）继承；
-- `SequencedMap<E>`：`SortedMap`（含 `TreeMap`）继承，提供 `getFirstKey` / `getLastKey` / `reversed` 等；
+- `SequencedMap<K, V>`：`SortedMap`（含 `TreeMap`）继承，提供 `getFirstKey` / `getLastKey` / `reversed` 等；
 - 注意：`Set` 与 `Map` 接口**本身不继承**序列集合接口——`HashSet` / `HashMap` 没有这些方法。
 
 ```java
@@ -107,11 +107,13 @@ int age = 18;
 String msg = STR."Hello \{name}, you are \{age} years old.";
 ```
 
+> 预览特性：编译与运行需加 `--enable-preview`。
+
 > 状态说明：21 首轮预览、[22 第二轮预览（JEP 459）](<Java 22 Features.md#6-string-templates-第二轮预览jep-459>)后**暂停推进，未进入正式版**；处理 SQL/HTML 等场景前请关注后续动向，生产代码暂勿依赖。
 
 ## 6. 其他
 
-- **Unnamed Patterns and Variables（预览，JEP 443，[22 正式](<Java 22 Features.md#1-匿名变量与模式unnamed-variables--patterns正式jep-456>)）**：用 `_` 表示不关心的变量。
+- **Unnamed Patterns and Variables（预览，JEP 443，需 `--enable-preview`，[22 正式](<Java 22 Features.md#1-匿名变量与模式unnamed-variables--patterns正式jep-456>)）**：用 `_` 表示不关心的变量。
   ```java
   try { ... } catch (Exception _) { }        // 忽略异常内容
   if (obj instanceof Point(_, int y)) { }    // 只关心 y
@@ -119,5 +121,13 @@ String msg = STR."Hello \{name}, you are \{age} years old.";
 - **Generational ZGC（JEP 439）**：ZGC（一款低延迟垃圾收集器）改为分代设计（[24 起移除非分代模式](<Java 24 Features.md#7-其他>)）。
 - **Scoped Values（预览，JEP 446）**、**Structured Concurrency（预览，JEP 453）**：与虚拟线程配套的并发 API。
 - **Unnamed Classes and Instance Main Methods（预览，JEP 445）**：入门级「单文件程序」简化。
+- **Foreign Function & Memory API（第三轮预览，JEP 442）**：FFM API 的最后一轮预览，[22 正式（JEP 454）](<Java 22 Features.md#3-foreign-function--memory-api正式jep-454>)。
+- **Vector API（第六次孵化，JEP 448）**：仍在孵化中的 SIMD（单指令多数据）向量计算 API。
+- **弃用 Windows 32 位 x86 移植（JEP 449）**：为移除铺路（[24 已移除](<Java 24 Features.md#7-其他>)）。
 - **KEM API（JEP 452）**：抗量子密钥封装。
 - **准备限制动态加载 Agent（JEP 451）**：Agent 指运行时挂到 JVM 上的探针类代码（如监控、字节码增强工具）。
+
+## 更新记录
+
+- 2026-09-28：初稿。
+- 2026-10-30：勘误（SequencedMap 改为双类型参数 K、V；补 JEP 442/448/449 三项缺失特性；预览示例补 --enable-preview 提示）。

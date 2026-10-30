@@ -1,6 +1,6 @@
 ---
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-10-30
 tags:
   - Java
   - Java8
@@ -249,7 +249,24 @@ CompletableFuture.allOf(f1, f2, f3).join();
 - **HashMap**：内部优化——链表长度达 8 时转为红黑树（树化），且此时容量至少扩到 64，避免大量碰撞时性能崩塌。
 - **并行排序**：`Arrays.parallelSort()`。
 - **永久代（PermGen）移除**：类的元数据改存到元空间（Metaspace），使用本地内存而非堆内存。
+- **Nashorn JavaScript 引擎（JEP 174）**：JDK 内置的 JavaScript 引擎，可通过 `javax.script` 调用，也可用命令行工具 `jjs`（JDK 15 已移除）。
+  ```java
+  ScriptEngine engine = new ScriptEngineManager().getEngineByName("nashorn");
+  System.out.println(engine.eval("'hello ' + 'world'"));   // hello world
+  ```
+- **类型注解（JEP 104）**：注解可以写在类型使用处（`ElementType.TYPE_USE`），例如 `List<@NonNull String>`，配合 Checker Framework 等工具做编译期静态检查。
+- **重复注解（JEP 120）**：同一注解可在同一元素上写多次；容器注解用 `@Repeatable` 声明。
+  ```java
+  @Repeatable(Schedules.class)
+  @interface Schedule { String day(); }
+
+  @Schedule(day = "MON")
+  @Schedule(day = "FRI")
+  class Meeting { }
+  ```
+- **运行时参数名（JEP 118）**：用 `javac -parameters` 编译后，反射可通过 `Parameter.getName()` 拿到真实形参名，不再只有 `arg0`。
 
 ## 更新记录
 
-- 2026-09-28：初稿，覆盖 Java 8 全部核心特性。
+- 2026-09-28：初稿。
+- 2026-10-30：勘误（补 Nashorn、类型注解、重复注解、运行时参数名四项 JEP 174 / 104 / 120 / 118）。
