@@ -18,9 +18,6 @@ status: 已完成
 
 该项目从 LangChain、LlamaIndex 等知名 Python 项目中汲取灵感，但 Spring AI 并非这些项目的直接移植。项目创立时秉持这样的信念：下一波生成式 AI（Generative AI）应用不会只属于 Python 开发者，而是会普及到众多编程语言之中。
 
-| | Spring AI 解决了 AI 集成的根本挑战：`Connecting your enterprise Data and APIs with AI Models`（将企业的数据与 API 同 AI 模型连接起来）。 |
-| --- | --- |
-
 Spring AI 提供了作为开发 AI 应用基础的抽象。这些抽象拥有多种实现，能以极少的代码改动轻松替换组件。
 
 Spring AI 提供以下功能：

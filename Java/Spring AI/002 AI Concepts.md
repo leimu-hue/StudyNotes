@@ -26,8 +26,6 @@ AI 模型有很多不同的类型，各自适用于特定的用例。尽管 Chat
 
 Spring AI 目前支持以语言、图像和音频作为输入输出的模型。上表中最后一行——以文本作为输入并输出数字——通常被称为文本嵌入 (embedding)，它表示 AI 模型内部使用的数据结构。Spring AI 支持嵌入 (embedding)，以启用更高级的用例。
 
-像 GPT 这样的模型与众不同之处在于其预训练 (pre-trained) 特性，正如 GPT 中的字母 "P" 所表示的——Generative Pre-trained Transformer（生成式预训练 Transformer）。这一预训练特性使 AI 成为一种通用的开发工具，无需具备广泛的机器学习或模型训练背景。
-
 ## 提示词 (Prompts)
 
 Prompt（提示词）是引导 AI 模型产生特定输出的语言输入的基础。对于熟悉 ChatGPT 的人来说，prompt 似乎只是输入到对话框中并发送到 API 的文本。然而，它的内涵远不止于此。在许多 AI 模型中，prompt 的文本不仅仅是一个简单的字符串。

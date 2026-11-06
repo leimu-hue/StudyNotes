@@ -11,10 +11,6 @@ status: 已完成
 
 # Spring AI 参考文档目录
 
-Spring AI 2.0.2 官方参考文档（[英文原文](https://docs.spring.io/spring-ai/reference/index.html)）的中文翻译合集，按原文档结构组织。每个笔记均包含 front-matter 元信息（创建/更新日期、标签、原文链接）与正文翻译；代码块保留英文原样。
-
-全量 115 篇笔记已覆盖官方导航中的全部页面（入门、Reference、Models 各提供商、MCP、RAG/ETL、Vector Databases、Observability、Testcontainers、Guides 等）。
-
 ## 入门
 
 - [[Java/Spring AI/001 Introduction|Introduction（简介）]]

@@ -41,7 +41,6 @@ status: 已完成
 
 ### LLM 输出配置 (LLM Output Configuration)
 
-![对话选项流程 (chat options flow)](https://docs.spring.io/spring-ai/reference/_images/chat-options-flow.jpg)
 
 在深入提示工程技术之前，理解如何配置 LLM 的输出行为至关重要。Spring AI 提供了若干配置项，让你可以通过 [[Java/Spring AI/Reference/Models/015 Chat Models|ChatOptions]] 构建器控制生成的各个方面。
 
