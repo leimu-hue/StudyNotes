@@ -75,7 +75,6 @@ ocr config set custom_providers.my-gateway.api_key  "$MY_API_KEY"
 `protocol` 支持：`anthropic`、`openai`、`openai-responses`、`anthropic-bedrock`。
 
 ### Ollama 本地模型
-
 ```bash
 ocr config set provider                          ollama
 ocr config set custom_providers.ollama.url       http://127.0.0.1:11434/v1
@@ -83,20 +82,15 @@ ocr config set custom_providers.ollama.protocol  openai
 ocr config set custom_providers.ollama.model     qwen3:32b
 ocr config set custom_providers.ollama.api_key   ollama
 ```
-
 模型本身要支持原生 tool calling，详见 [FAQ](https://open-codereview.ai/docs/faq)。
 
 ### 覆盖内置供应商的 Base URL
-
 ```bash
 ocr config set providers.anthropic.url https://gateway.internal:8000/v1
 ```
 
-设了就用你设的，没设就用预设默认值。
-
 ### API Key 从命令获取
 不存明文 Key，改从密钥管理器运行时拉取：
-
 ```bash
 ocr config set providers.anthropic.api_key_cmd "op read op://dev/anthropic/api-key"
 
@@ -104,7 +98,6 @@ ocr config set providers.anthropic.api_key_cmd "op read op://dev/anthropic/api-k
 ocr config set providers.anthropic.api_key_cmd \
   "security find-generic-password -s ocr-anthropic -w"
 ```
-
 优先级：静态 `api_key` > `api_key_cmd` > 环境变量。
 
 ### 超时
@@ -217,8 +210,6 @@ ocr viewer    # 启动 localhost:5483
 | 2 | 项目配置 | `<repoDir>/.opencodereview/rule.json` | 可以提交到仓库 |
 | 3 | 全局配置 | `~/.opencodereview/rule.json` | 个人偏好，所有仓库生效 |
 | 4（最低） | 内置默认 | `system_rules.json` | 随二进制分发，覆盖常见语言 |
-
-某一层的文件不存在就跳过，不报错。
 
 ### 规则文件格式
 
