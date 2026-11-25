@@ -1,5 +1,6 @@
 {
   "cssTheme": "Minimal",
   "baseFontSizeAction": true,
-  "theme": "obsidian"
+  "theme": "obsidian",
+  "showRibbon": true
 }
