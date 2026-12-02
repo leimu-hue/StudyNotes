@@ -10,7 +10,7 @@ status: 已完成
 
 # OpenAI 内容审核 (OpenAI Moderation)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/moderation/openai-moderation.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/moderation/openai-moderation.html（Spring AI 2.1.0 Reference）
 
 ## 简介 (Introduction)
 

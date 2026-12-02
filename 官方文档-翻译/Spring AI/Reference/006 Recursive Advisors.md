@@ -10,7 +10,7 @@ status: 已完成
 
 # 递归式 Advisors (Recursive Advisors)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html（Spring AI 2.1.0 Reference）
 
 ## 什么是递归 Advisor？
 

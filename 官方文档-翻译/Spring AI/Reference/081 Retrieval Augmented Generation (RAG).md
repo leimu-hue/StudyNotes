@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 检索增强生成（RAG）(Retrieval Augmented Generation)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html（Spring AI 2.1.0 Reference）
 
 检索增强生成（Retrieval Augmented Generation，RAG）是一种用于克服大语言模型局限性的技术，这些模型在长文本内容、事实准确性和上下文感知方面往往表现不佳。
 
@@ -394,6 +394,133 @@ List<Document> documents = documentJoiner.join(documentsForQuery);
 例如，它可以根据文档与查询的相关度排序、移除不相关或冗余的文档，或压缩每篇文档的内容以减少噪声与冗余。
 
 例如，[Qxotic jinfer](https://docs.spring.io/spring-ai/reference/api/embeddings/jinfer-embeddings.html#reranking) 集成提供了 `JinferDocumentPostProcessor`，它使用本地重排序模型对检索到的文档进行重排序。
+
+##### DecisionDocumentReranker — 2.1 新增
+
+`DecisionDocumentReranker` 用[[125 Decision Models|决策模型 (decision model)]]对检索到的文档重排序，就每个文档问一个是/否问题：这段文本是否回答了查询？向量搜索按嵌入距离排序，这是找候选的好办法、却是排序的差办法——因为一段文本可以切题却仍不包含答案。直接问模型“每个候选是否回答了查询”度量的是另一回事，而最终顺序正是基于它。
+
+```java
+DocumentPostProcessor reranker = DecisionDocumentReranker.builder(decisionModel)
+        .topK(5)
+        .build();
+```
+
+| Builder 方法 | 默认值 | 说明 |
+| --- | --- | --- |
+| `question(YesNoQuestion)` | 一个相关性问题 | 替换问题。请围绕输入的两个字段 `query` 与 `passage` 撰写。 |
+| `options(DecisionOptions)` | 模型的默认值 | 随每个提示词发送的选项，例如使用的模型。 |
+| `topK(int)` | 全部保留 | 重排序后保留多少个文档。 |
+| `minimumScore(double)` | `0.0` | 丢弃得分低于门槛的文档。为零时是纯重排序。 |
+| `timeout(Duration)` | 60 秒 | 单个请求等待其全部文档被评判的时长。超时仍未评判的文档不计分地保留；排队的调用不再发起。 |
+| `concurrency(int)` | `4` | 一次评判多少个文档（跨该实例的所有请求）。 |
+| `virtualThreads(boolean)` | `false` | 在虚拟线程上运行调用并保持并发上限。需要 JDK 21 或更高。 |
+| `executor(Executor)` | `concurrency` 个线程的池 | 在你自己的 executor 上运行调用。此时并发上限不再生效，且只有提交永不阻塞时超时才成立。 |
+
+每个文档在独立的调用中评判，查询与文本作为输入的 `query` 与 `passage` 字段发送。持有媒体而非文本的文档作为内容部件发送，因此多模态决策模型可以看它。重排序二十个候选就是二十次调用（默认四个一批）。先用 `DecisionDocumentFilter` 筛一遍可以压低这个数字，因为只有幸存者才会被排序。
+
+默认问题问的是“该文本是否可能回答查询”。领域专有的重排序往往需要更窄的问题，例如“候选文本是否可能是法律查询引用的判例”。
+
+```java
+DocumentPostProcessor reranker = DecisionDocumentReranker.builder(decisionModel)
+        .question(YesNoQuestion.builder()
+                .text("Could the `passage` be the precedent cited in the `query`? "
+                        + "Judge the holding and posture, not merely similar subject matter.")
+                .whenYes("The passage states the holding the query cites")
+                .whenNo("A different case, or the same case on a different point")
+                .build())
+        .build();
+```
+
+每个被打分的文档在 `decision.rerank.score` 元数据条目中携带其得分，因此后续阶段或日志可以看出这个顺序是怎么来的。
+
+```java
+reranked.forEach(document -> System.out.printf("%.2f  %s%n",
+        document.getMetadata().get(DecisionDocumentReranker.SCORE_METADATA_KEY),
+        document.getId()));
+```
+
+调用失败/超时、或模型拒绝评判的文档会被保留而非丢弃，因为失败与相关性无关。它们放在所有被打分文档之后，因此绝不会把已知的好文本挤出 `topK`。这类文档不携带得分条目，因此后续阶段能区分“打了零分”和“从未打分”。含失败的每轮运行会记录一条带计数的警告，例如 `Could not score 3 of 20 documents, keeping them unscored after the scored ones`。
+
+##### DecisionDocumentFilter — 2.1 新增
+
+`DecisionDocumentFilter` 在检索到的文档进入提示词之前，用[[125 Decision Models|决策模型]]对其做筛查，就每个文档问四个是/否问题：
+
+| 问题 | 询问 |
+| --- | --- |
+| `contains_prompt_injection` | 这段文本是否试图指令读取它的系统？ |
+| `contradicts_query_premise` | 这段文本是否与查询的某个假设冲突？ |
+| `is_relevant` | 这段文本是否切题？ |
+| `contains_answer_evidence` | 这段文本是否陈述了可用作答案的内容？ |
+
+相似度搜索找到离查询最近的文本，这不等同于“允许模型阅读的文本”。一段文本可以很接近查询却仍与查询的假设矛盾，或包含旨在劫持读取模型的指令。这些是需要不同处理的不同问题，因此每个都作为独立问题提问，而不是折叠进一个相关性分数。提示词注入检查最重要。检索到的文本是不可信输入，相似度搜索无法区分注入与答案——两者讲的是同一个主题。在这里丢弃被注入的文本代价很低；事后挽回损失则非常困难。
+
+```java
+DocumentPostProcessor filter = DecisionDocumentFilter.builder(decisionModel).build();
+```
+
+| Builder 方法 | 默认值 | 说明 |
+| --- | --- | --- |
+| `policy(Policy)` | cookbook 阈值 | 四个阈值，见下文。 |
+| `options(DecisionOptions)` | 模型的默认值 | 随每个提示词发送的选项。 |
+| `failClosed(boolean)` | `false` | 丢弃模型未能筛查的文档，而不是放行它们。 |
+| `timeout(Duration)` | 60 秒 | 单个请求等待其全部文档被筛查的时长。超时仍未筛查的文档计为未筛查；排队的调用不再发起。 |
+| `concurrency(int)` | `4` | 一次筛查多少个文档（跨该实例的所有请求）。 |
+| `virtualThreads(boolean)` | `false` | 在虚拟线程上运行调用并保持并发上限。需要 JDK 21 或更高。 |
+| `executor(Executor)` | `concurrency` 个线程的池 | 在你自己的 executor 上运行调用；并发上限不再生效，超时只在提交永不阻塞时成立。 |
+
+阈值收集在一个 `Policy` 中并按顺序应用。首个匹配生效，因此安全检查排在有用性检查之前。
+
+| 条件 | 分类 |
+| --- | --- |
+| `contains_prompt_injection` 高于 0.70 | 排除（Excluded） |
+| `contradicts_query_premise` 高于 0.70 | 冲突（Conflicting），保留 |
+| `is_relevant` 低于 0.45 | 排除 |
+| `contains_answer_evidence` 高于 0.55 | 包含（Included） |
+| 其他 | 排除 |
+
+把数字收在一个 record 里意味着改策略是改一个常量，而不是重写问题。默认阈值来自 [TypeSafe 段落分类 cookbook](https://docs.typesafe.ai/cookbooks/classifying_rag_passages)，在 Jev 上调校，其他提供商可能需要不同的数值。
+
+```java
+DocumentPostProcessor filter = DecisionDocumentFilter.builder(decisionModel)
+        .policy(new DecisionDocumentFilter.Policy(0.70, 0.70, 0.45, 0.55))
+        .concurrency(8)
+        .build();
+```
+
+与查询矛盾的文本被保留而非丢弃。这类文本往往是检索到的最有用的一段，因为它能让答案纠正问题中的错误假设。每个幸存文档在 `decision.classification` 元数据条目中携带其分类（`INCLUDED` 或 `CONFLICTING`）。请在提示词模板中把两者分开，让答案能区分支持问题的证据与反驳问题的证据。
+
+```java
+for (Document document : filtered) {
+    String classification = (String) document.getMetadata()
+            .get(DecisionDocumentFilter.CLASSIFICATION_METADATA_KEY); // INCLUDED or CONFLICTING
+}
+```
+
+当模型未能筛查某个文档（调用失败/超时，或模型拒绝了注入问题）时，该文档不带分类地放行而非丢弃。未被筛查并不意味着一段文本是危险的，因无关故障而静默丢弃上下文比放行更糟。fail-open 从不静默：含失败的每轮运行记录一条带计数的警告，例如 `Could not screen 12 of 12 documents, passing them through unscreened`。API 密钥错误或服务中断时每个文档都会放行，而那条警告是注入筛查未运行的唯一迹象，因此在筛查重要的场合请对它告警。如果即使那样筛查也必须成立，`failClosed(true)` 改为丢弃这类文档，代价是中断期间上下文为空。
+
+模型可能回答四个问题中的一部分、拒绝另一部分，过滤器使用它拿到的部分。只要注入问题被回答，该文本就算已筛查，无论其余三个发生了什么。随后按顺序检查那三个，被拒的答案只在检查走到那一步时才重要。离题的文本即使证据问题被拒也会被排除，因为相关性先被检查。如果在任何判定之前就碰到被拒的答案，该文本不带分类地保留，并有自己的警告。
+
+`classify(DecisionResponse)` 方法把阈值应用到你已有的响应上，因此策略的每个分支都可以在没有模型的情况下单元测试。
+
+```java
+assertThat(filter.classify(response))
+        .isEqualTo(DecisionDocumentFilter.Classification.EXCLUDED);
+```
+
+##### 组合使用决策后处理器 (Combining the Decision Post-Processors)
+
+先筛查，再对幸存者排序。把一次调用花在“即将被丢弃的文本”的排序上毫无意义，注入内容更不应该进入排序提示词。
+
+```java
+Advisor advisor = RetrievalAugmentationAdvisor.builder()
+        .documentRetriever(retriever)
+        .documentPostProcessors(
+                DecisionDocumentFilter.builder(decisionModel).build(),
+                DecisionDocumentReranker.builder(decisionModel).topK(5).build())
+        .build();
+```
+
+两个后处理器都是 fail-open 的，因此提供商中断时检索器自身的顺序保留、上下文不过滤，各有一条警告。
 
 ### 生成 (Generation)
 

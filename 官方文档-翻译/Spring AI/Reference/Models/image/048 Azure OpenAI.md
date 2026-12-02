@@ -10,7 +10,7 @@ status: 已完成
 
 # Azure OpenAI 图像模型 (Azure OpenAI Image)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/image/azure-openai-image.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/image/azure-openai-image.html（Spring AI 2.1.0 Reference）
 
 ## Azure OpenAI 图像生成 (Azure OpenAI Image Generation)
 

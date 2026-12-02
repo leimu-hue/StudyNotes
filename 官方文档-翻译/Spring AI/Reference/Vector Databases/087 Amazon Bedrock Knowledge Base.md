@@ -10,7 +10,7 @@ status: 已完成
 
 # Amazon Bedrock 知识库 (Amazon Bedrock Knowledge Base)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/bedrock-knowledge-base.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/bedrock-knowledge-base.html（Spring AI 2.1.0 Reference）
 
 本节将引导你配置 Amazon Bedrock 知识库 `VectorStore`，以便针对预先配置好的知识库执行相似度搜索。
 

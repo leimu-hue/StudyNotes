@@ -10,7 +10,7 @@ status: 已完成
 
 # VertexAI 多模态嵌入 (VertexAI Multimodal Embedding)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/vertexai-embeddings-multimodal.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/vertexai-embeddings-multimodal.html（Spring AI 2.1.0 Reference）
 
 > **注意**：实验性（EXPERIMENTAL）。仅用于实验目的。目前尚不兼容 `VectorStores`。
 

@@ -10,7 +10,7 @@ status: 已完成
 
 # MCP 安全 (MCP Security)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-security.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-security.html（Spring AI 2.1.0 Reference）
 
 > **注意**：本文仍在完善中。文档与 API 在后续版本中可能发生变化。
 

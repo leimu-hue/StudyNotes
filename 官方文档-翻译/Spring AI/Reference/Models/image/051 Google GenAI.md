@@ -10,7 +10,7 @@ status: 已完成
 
 # Google GenAI 图像模型 (Google GenAI Image)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/image/google-genai-image.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/image/google-genai-image.html（Spring AI 2.1.0 Reference）
 
 [Gemini 2.5 Flash Image Model](https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-image) 与 [Gemini 3.1 Flash Image Model](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image) 通过 Gemini Developer API 或 Vertex AI，使用 Google 的图像模型提供图像生成能力。
 

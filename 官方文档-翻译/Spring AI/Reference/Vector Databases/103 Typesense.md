@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,9 @@ status: 已完成
 
 # Typesense (Typesense)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/typesense.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/typesense.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.0.3 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：`TypesenseFilterExpressionConverter` 不再把过滤值序列化为 JSON：字符串值改用反引号字面量界定（`metadata.country: \`BG\``），包含反引号的值以 `IllegalArgumentException` 被拒绝，`java.util.Date` 值改以 epoch 毫秒输出（修复了此前日期过滤无法匹配的问题）。若测试中对转换结果做了精确断言需同步更新。
 
 本节带你完成把 `TypesenseVectorStore` 配置为存储文档向量嵌入并执行相似度搜索的全过程。
 

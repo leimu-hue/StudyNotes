@@ -10,7 +10,7 @@ status: 已完成
 
 # Qxotic jinfer 嵌入 (Qxotic jinfer Embeddings)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/jinfer-embeddings.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/jinfer-embeddings.html（Spring AI 2.1.0 Reference）
 
 [jinfer](https://qxotic.ai/jinfer) 是 [Qxotic AI](https://qxotic.ai) 项目提供的纯 JVM 推理引擎。它在你的应用 JVM 内运行 GGUF 嵌入模型与重排序模型，无需单独的推理服务器或外部服务。
 

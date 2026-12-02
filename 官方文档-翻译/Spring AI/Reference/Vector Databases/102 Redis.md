@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,9 @@ status: 已完成
 
 # Redis (Redis)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/redis.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/redis.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**：新增 `dimensions` builder 选项与 `spring.ai.vectorstore.redis.dimensions` 配置属性，向量宽度改由存储侧决定；由于 Redis 会无错误地存储尺寸错误的向量，`RedisVectorStore` 会直接拒绝写入尺寸不匹配的向量（而非静默丢失）。支持 `VectorStore.upsert(...)` 与预计算查询向量搜索。详见 [[114 Upgrade Notes|升级说明]]。
 
 本节带你完成把 `RedisVectorStore` 配置为存储文档向量嵌入并执行相似度搜索的全过程。
 

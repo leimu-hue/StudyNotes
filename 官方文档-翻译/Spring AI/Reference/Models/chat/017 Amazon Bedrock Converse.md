@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,15 @@ status: 已完成
 
 # Amazon Bedrock Converse 对话模型 (Amazon Bedrock Converse)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/bedrock-converse.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/bedrock-converse.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **一个响应是有序 `MessagePart` 的单次生成**：文本 → `TextPart`，tool use → `ToolCallPart`，带签名/被编辑的推理 → `ReasoningPart`（负载携带签名或 Base64 被编辑内容）；非流式响应不再按文本块拆成多个 `Generation`，统一从 `getResult().getOutput()` 读取。
+> - 包级私有的 `BedrockAssistantMessage`、`BedrockReasoningContent` 已移除；推理改从 `getReasoning()` 读取。
+> - **流式响应现在保留推理**（此前丢弃），带扩展思考的流式工具循环会回放推理；流会额外发出推理增量/签名/被编辑推理的分片（`getText()` 为空、无工具调用）。
+> - 未签名的推理（如 gpt-oss）仅在 `ReasoningPart` 带 `provider=bedrock` 属性时回放。
+> - **`BedrockChatOptions.requestParameters` 类型扩展为 `Map<String, Object>`**（支持嵌套 map/list，如 `output_config`），显式 `Map<String, String>` 变量需改类型；map 键按字面绑定。
 
 [Amazon Bedrock Converse API](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) 为对话式 AI 模型提供了统一接口，并增强了能力，包括函数/工具调用、多模态输入以及流式响应。
 

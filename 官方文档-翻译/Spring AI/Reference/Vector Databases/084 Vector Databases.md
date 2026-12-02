@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,15 @@ status: 已完成
 
 # 向量数据库总览 (Vector Databases)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **新增 `VectorStore.upsert(...)`**：写入文档时可携带自己计算的嵌入向量，并替换同 id 文档；**新增 `VectorStoreRetriever.similaritySearch(float[], SearchRequest)`**：用自算查询向量搜索，无需经过存储配置的嵌入模型。
+> - **向量维度取自存储而非嵌入模型**：支持 upsert/预计算向量搜索的存储会在发送前对照索引宽度校验（取自 `dimensions` 配置或已有索引/表/集合）；`QdrantVectorStore`/`RedisVectorStore` 新增 `dimensions` builder 选项与 `spring.ai.vectorstore.qdrant.dimensions`、`spring.ai.vectorstore.redis.dimensions` 属性；`RedisVectorStore` 对尺寸错误的向量拒绝写入。
+> - **空的 `upsert` 什么都不做**：空列表直接返回，不调用数据库、不产生观测。
+> - Couchbase 新增 upsert 与 query-embedding 搜索；`MongoDBAtlasVectorStore` 新增可选的批量 upsert。
+> - PgVector/Typesense 等具体存储另有变更，见各自笔记及 [[114 Upgrade Notes|升级说明]]。
 
 向量数据库（Vector Database）是一种专用类型的数据库，在 AI 应用中扮演着不可或缺的角色。
 

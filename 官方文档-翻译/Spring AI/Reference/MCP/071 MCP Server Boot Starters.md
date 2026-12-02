@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,12 @@ status: 已完成
 
 # MCP 服务端启动器 (MCP Server Boot Starters)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - 2.1 新增 **Modern MCP 服务端启动器**（见 [[130 Modern MCP Server Boot Starters|Modern MCP Server Boot Starters]]）：Modern STDIO（`spring-ai-starter-mcp-server` + `spring.ai.mcp.server.stdio=true`）、Modern WebMVC（`spring-ai-starter-mcp-server-webmvc`）、Modern WebFlux（`spring-ai-starter-mcp-server-webflux`），均需 `spring.ai.mcp.server.protocol=MODERN`；modern 服务端支持异步 API 类型，且补全（completions）归属于其提示/模板（`withCompletionHandler`）。
+> - 无论 Bean 注册顺序如何，MCP 服务端 handler 都会被注册（2.1 修复）。
 
 [模型上下文协议（MCP）服务端](https://modelcontextprotocol.io/docs/learn/server-concepts)是通过标准化协议接口向 AI 应用暴露特定能力的程序。每个服务端都为特定领域提供聚焦的功能。
 

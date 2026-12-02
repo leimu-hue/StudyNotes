@@ -1,6 +1,6 @@
 ---
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 聊天模型 API (Chat Model API)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chatmodel.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chatmodel.html（Spring AI 2.1.0 Reference）
 
 聊天模型 API（Chat Model API）使开发者能够将 AI 驱动的聊天补全（chat completion）能力集成到自己的应用中。它利用预训练语言模型（例如 GPT（Generative Pre-trained Transformer，生成式预训练 Transformer）），针对用户的自然语言输入生成类人化的响应。
 
@@ -222,6 +222,42 @@ public class Generation implements ModelResult<AssistantMessage> {
 Spring AI 聊天模型 API 构建于 Spring AI `Generic Model API` 之上，提供了针对聊天（Chat）的特定抽象与实现。这使得客户端应用在保持 API 一致性的同时，能够轻松集成和切换不同的 AI 服务。下面的类图展示了 Spring AI 聊天模型 API 的主要类和接口。
 
 ![spring ai chat api](https://docs.spring.io/spring-ai/_images/spring-ai-chat-api.jpg)
+
+## 消息部件 (Message Parts) — 2.1 新增
+
+`AssistantMessage`、`UserMessage`、`ToolResponseMessage` 的内容是一个有序的 `MessagePart` 条目列表，通过 `getParts()` 获取。部件是以下类型之一，全部位于 `org.springframework.ai.chat.messages.part` 包：
+
+| 部件 | 内容 |
+| --- | --- |
+| `TextPart` | 一段文本。 |
+| `ReasoningPart` | 模型的推理：文本、可选的摘要、`redacted` 标志，以及必须原样发回的提供商负载（payload，例如签名）。 |
+| `ToolCallPart` | 一次工具调用，包装 `AssistantMessage.ToolCall`；提供商专有的额外字段存放在它的 attributes 中。 |
+| `ToolResultPart` | 一个工具结果，带有一个内容部件列表，用于工具结果不只是文本的情况。 |
+| `MediaPart` | 一个图片、音频、视频或文档 `Media`。 |
+| `UnknownPart` | Spring AI 未建模的提供商块，按原始 JSON 保留，以便可以回放给同一提供商。 |
+
+熟悉的访问器是部件之上的视图，按部件顺序：`getText()` 拼接 `TextPart` 条目，`getMedia()` 选取 `MediaPart` 条目；`AssistantMessage` 上的 `getToolCalls()` 选取完整的 `ToolCallPart` 条目，`getReasoning()` 选取 `ReasoningPart` 条目。有部件但没有文本部件的消息，其文本为空。
+
+通过构造器或 `content(...)`、`text(...)`、`toolCalls(...)`、`media(...)` 等 builder 方法构建的消息，其部件按遗留顺序排列（文本在前、然后工具调用、然后媒体），因此现有代码无需改动即可继续工作。若想控制顺序，请直接添加部件：
+
+```java
+UserMessage question = UserMessage.builder()
+    .part(TextPart.of("What changed between these two charts?"))
+    .part(MediaPart.of(firstChart))
+    .part(MediaPart.of(secondChart))
+    .build();
+
+ChatResponse response = chatModel.call(new Prompt(question));
+AssistantMessage answer = response.getResult().getOutput();
+for (ReasoningPart reasoning : answer.getReasoning()) {
+    System.out.println("Reasoning: " + reasoning.text());
+}
+System.out.println(answer.getText());
+```
+
+部件可以携带一个 `OpaquePayload`，包含 `provider`、`kind` 和不透明的 `data`，例如 Anthropic 的 thinking 签名或 Gemini 的 thought 签名。产生该负载的聊天模型会在下一个请求中原样回放它，其他聊天模型则跳过它，因此对话历史可以在不同提供商之间迁移。各提供商页面记录了每种聊天模型产生的负载与属性。
+
+流式传输时，每个分片携带的部件都盖有其所属内容块的索引和 `partial` 标志（参见 `StreamingParts`）。`ChatClient` 与各 advisor 使用的 `MessageAggregator` 会由分片重建完整部件并剥离流式属性，因此聚合后的消息与阻塞式调用返回的消息相同。局部 `ToolCallPart` 是工具调用参数的增量，仅用于展示地流式传输：它不是一次工具调用，聚合器会跳过它，完整的调用随后在相同索引处到达，参见 [[065 Tool Calling|流式工具调用参数 (Streaming Tool Call Arguments)]]。
 
 ## 相关笔记
 

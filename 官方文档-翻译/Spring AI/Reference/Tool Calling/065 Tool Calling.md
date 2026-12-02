@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,13 @@ status: 已完成
 
 # 工具调用 (Tool Calling)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/tools.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/tools.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **流式工具调用参数**：API 支持流式传输工具调用参数的模型（Anthropic、OpenAI Chat Completions/Responses、Bedrock Converse、DeepSeek）会把每个参数增量作为持有局部 `ToolCallPart` 的分片发出（仅供 UI 展示：`getToolCalls()`/`hasToolCalls()` 跳过它，不执行、`MessageAggregator` 不聚合、聊天记忆不持久化），完整的调用随后在同一索引到达一次。
+> - **工具调用确认 (Tool Call Confirmation，2.1 新增)**：暂停工具调用循环，让人在工具运行前批准该次调用，见 [[129 Tool Call Confirmation|工具调用确认]]。
+> - 消息部件（`ToolCallPart`/`ToolResultPart`）与流式契约见 [[015 Chat Models|聊天模型 API]]。
 
 **工具调用（Tool calling）**——即 AI 模型能够调用应用定义的函数并基于其结果采取行动的能力——是智能体（agentic）AI 系统的基本构建块。一个只能生成文本的模型是聊天机器人；一个能够发现信息、采取行动，并不断循环直到达成目标的模型才是智能体。
 

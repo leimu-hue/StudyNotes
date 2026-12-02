@@ -10,7 +10,7 @@ status: 已完成
 
 # Ollama 嵌入 (Ollama Embeddings)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/ollama-embeddings.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/ollama-embeddings.html（Spring AI 2.1.0 Reference）
 
 借由 [Ollama](https://ollama.ai/)，你可以在本地运行各种 [AI 模型](https://ollama.com/search?c=embedding)并由它们生成嵌入。嵌入是由浮点数组成的向量（列表）。两个向量之间的距离衡量它们的相关程度。距离小意味着相关度高，距离大意味着相关度低。
 

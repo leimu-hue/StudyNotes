@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,9 @@ status: 已完成
 
 # Couchbase (Couchbase)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/couchbase.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/couchbase.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**：新增 upsert 与 query-embedding（查询嵌入向量）搜索支持，可携带自算嵌入向量写入/替换文档并用自算查询向量搜索。详见 [[114 Upgrade Notes|升级说明]]。
 
 本节将引导你配置 `CouchbaseSearchVectorStore`，以存储文档嵌入并使用 Couchbase 执行相似度搜索。
 

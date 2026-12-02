@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,15 @@ status: 已完成
 
 # Mistral AI 对话模型 (Mistral AI Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/mistralai-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/mistralai-chat.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **`MistralAiChatModel` 基于消息部件构建消息**：thinking → `ReasoningPart`，文本 → `TextPart`，引用标记/图片块 → `UnknownPart`，工具调用 → `ToolCallPart`；带 Mistral 推理的助手消息按部件顺序回放为内容块（推理模型可拿回思考内容）；带媒体的 `UserMessage` 部件按序发送（文本与图片可交错）。
+> - `getText()` 无分隔符拼接文本块（此前用平台行分隔符，会在引用处拆开文本）。
+> - 流式分片总是携带响应 id 和模型（无 usage 时报告空 usage）。
+> - 推理仅在 `ReasoningPart` 带 `provider=mistral_ai` 属性时回放；`MistralAiApi.ChatCompletionMessage.ThinkChunk` 新增 `signature` 组件（record 模式解构需同步）。
+> - **已弃用**：`MistralAiChatModel.THINKING_CONTENT_METADATA`，改从 `getReasoning()` 读取。
 
 Spring AI 支持 Mistral AI 的各种 AI 语言模型。你可以与 Mistral AI 语言模型交互，并基于 Mistral 模型创建多语言对话助手。
 

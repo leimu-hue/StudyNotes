@@ -10,7 +10,7 @@ status: 已完成
 
 # Streamable-HTTP MCP 服务端 (Streamable-HTTP MCP Servers)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-streamable-http-server-boot-starter-docs.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-streamable-http-server-boot-starter-docs.html（Spring AI 2.1.0 Reference）
 
 [Streamable HTTP 传输](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http)允许 MCP 服务端作为独立进程运行，使用 HTTP POST 和 GET 请求处理多个客户端连接，并可选地使用服务器发送事件（SSE）流式传输多条服务端消息。它取代了 SSE 传输。
 

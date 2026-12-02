@@ -10,7 +10,7 @@ status: 已完成
 
 # MCP 入门 (Getting Started with MCP)
 
-> 原文：https://docs.spring.io/spring-ai/reference/guides/getting-started-mcp.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/guides/getting-started-mcp.html（Spring AI 2.1.0 Reference）
 
 模型上下文协议（Model Context Protocol，MCP）标准化了 AI 应用与外部工具、资源之间的交互方式。
 

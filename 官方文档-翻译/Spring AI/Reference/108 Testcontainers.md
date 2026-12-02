@@ -10,7 +10,7 @@ status: 已完成
 
 # Testcontainers (Testcontainers)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/testcontainers.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/testcontainers.html（Spring AI 2.1.0 Reference）
 
 Spring AI 提供了 Spring Boot 自动配置，用于建立到通过 Testcontainers 运行的模型服务或向量存储的连接。要启用它，请把以下依赖添加到项目 Maven 的 `pom.xml` 文件中：
 

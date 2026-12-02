@@ -10,7 +10,7 @@ status: 已完成
 
 # 输出转换器 (Output Converters)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html（Spring AI 2.1.0 Reference）
 
 [[009 Structured Output|高层的 `.entity(...)` API]] 是构建在 `StructuredOutputConverter` 抽象之上的。大多数应用永远不会直接接触它。当你需要以下能力时，才会用到这个更底层的 API：
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # MCP 客户端注解 (MCP Client Annotations)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-client.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-client.html（Spring AI 2.1.0 Reference）
 
 MCP 客户端注解（MCP Client Annotations）提供了使用 Java 注解以声明式方式实现 MCP 客户端处理器的能力。这些注解简化了服务端通知以及客户端侧操作的处理。
 
@@ -436,6 +436,15 @@ private List<McpSyncClient> mcpClients;
 - [[078 MCP Server Annotations|服务端注解]]
 - [[079 MCP Special Parameters|特殊参数]]
 - [[070 MCP Client Boot Starters|MCP 客户端启动器]]
+
+## 2.1 变更提示（modern 连接上的客户端注解）
+
+同一批方法也服务使用 MCP 2026-07-28（“modern”）协议修订版的连接，因此一个方法可以同时应答旧版和 modern 服务端：
+
+- 在 modern 连接上，`@McpElicitation` 与 `@McpProgress` 方法按每次工具调用设置，可以接受该调用的 `ToolContext` 作为附加参数（见 [[079 MCP Special Parameters|ToolContext]]）。
+- `@McpToolListChanged`、`@McpPromptListChanged`、`@McpResourceListChanged` 方法会为设置了 `listen=true` 的 modern 连接调用。
+- `@McpSampling` 与 `@McpLogging` 方法不会为 modern 连接调用，因为 modern 客户端既不支持 sampling 也不支持 logging。
+- 详情参见 [[070 MCP Client Boot Starters|Modern Connections]]。
 
 ## 相关笔记
 

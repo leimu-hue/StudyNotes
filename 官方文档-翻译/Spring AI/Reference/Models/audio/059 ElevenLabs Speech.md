@@ -10,7 +10,7 @@ status: 已完成
 
 # ElevenLabs 语音合成 (ElevenLabs Speech)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/audio/speech/elevenlabs-speech.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/audio/speech/elevenlabs-speech.html（Spring AI 2.1.0 Reference）
 
 ## 简介 (Introduction)
 

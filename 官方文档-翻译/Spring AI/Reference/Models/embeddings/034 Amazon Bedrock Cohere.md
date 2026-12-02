@@ -10,7 +10,7 @@ status: 已完成
 
 # Bedrock Cohere 嵌入 (Amazon Bedrock Cohere)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/bedrock-cohere-embedding.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/bedrock-cohere-embedding.html（Spring AI 2.1.0 Reference）
 
 提供 Bedrock Cohere 嵌入模型（Bedrock Cohere Embedding model）。把生成式 AI 能力集成到关键应用与工作流中，从而改善业务成果。
 

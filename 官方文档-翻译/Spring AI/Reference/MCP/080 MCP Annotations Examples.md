@@ -10,7 +10,7 @@ status: 已完成
 
 # MCP 注解示例 (MCP Annotations Examples)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-examples.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-examples.html（Spring AI 2.1.0 Reference）
 
 本页提供在 Spring AI 应用中使用 MCP 注解的完整示例。
 

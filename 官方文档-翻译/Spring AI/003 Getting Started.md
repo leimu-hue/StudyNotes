@@ -10,7 +10,7 @@ status: 已完成
 
 # 快速入门 (Getting Started)
 
-> 原文：https://docs.spring.io/spring-ai/reference/getting-started.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/getting-started.html（Spring AI 2.1.0 Reference）
 
 本节提供了开始使用 Spring AI 的若干切入点。
 

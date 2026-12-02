@@ -10,7 +10,7 @@ status: 已完成
 
 # Docker Model Runner 对话模型 (Docker Model Runner Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/dmr-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/dmr-chat.html（Spring AI 2.1.0 Reference）
 
 [Docker Model Runner](https://docs.docker.com/desktop/features/model-runner/) 是一个 AI 推理引擎，提供来自[多个提供商](https://hub.docker.com/u/ai)的多种模型。
 

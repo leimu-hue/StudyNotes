@@ -10,7 +10,7 @@ status: 已完成
 
 # Qxotic jinfer 对话模型 (Qxotic jinfer Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/jinfer-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/jinfer-chat.html（Spring AI 2.1.0 Reference）
 
 [jinfer](https://qxotic.ai/jinfer)（"JVM inference"）是 [Qxotic AI](https://qxotic.ai) 项目提供的一个纯 JVM 推理引擎。
 它在你应用的 JVM 内部运行 GGUF 模型。

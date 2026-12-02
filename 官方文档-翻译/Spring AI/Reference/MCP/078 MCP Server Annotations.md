@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # MCP 服务端注解 (MCP Server Annotations)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-server.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-server.html（Spring AI 2.1.0 Reference）
 
 MCP 服务端注解（MCP Server Annotations）提供了使用 Java 注解以声明式方式实现 MCP 服务端功能的途径。这些注解简化了工具、资源、提示词和补全处理器的创建。
 
@@ -743,6 +743,32 @@ spring:
 - [[077 MCP Client Annotations|客户端注解]]
 - [[079 MCP Special Parameters|特殊参数]]
 - [[071 MCP Server Boot Starters|MCP 服务端启动器]]
+
+## 2.1 新增属性与行为变更
+
+### 新增注解属性
+
+**`@McpTool`、`@McpResource`、`@McpPrompt` 共同新增**：
+
+- `icons`（默认 `{}`）：可选的 `@McpIcon` 条目（`src`、`mimeType`、`sizes`、`theme`），发布在工具/资源/提示词定义中。
+- `requiredCapabilities`（默认 `{}`）：工具/资源/提示词离不开的 `McpClientCapability` 值（`ELICITATION_FORM`、`ELICITATION_URL`、`SAMPLING`、`ROOTS`）。modern 服务端在方法运行前以 `-32021` 拒绝未声明它们的请求；旧版服务端忽略该属性并告警。
+
+**`@McpResource` 另新增**：
+
+- `ttlMs`（默认 `0`）：客户端可缓存读取结果的毫秒数。仅由 modern 服务端（`protocol=MODERN`）传输，否则忽略并告警。
+- `cacheScope`（默认 `CacheScope.PRIVATE`）：缓存的读取结果是否可跨授权上下文共享（`PUBLIC`）或不可（`PRIVATE`）。仅由 modern 服务端传输。
+- `size`（默认 `-1`）：资源内容的字节大小（已知时），`-1` 表示不设置。
+
+**参数注解（2.1.0 起）**：
+
+- `@McpArg` 新增 `title`：参数的显示名称。
+- `@McpToolParam` 新增 `header`：为 `true` 时，参数的 schema 携带 `x-mcp-header: <name>`，Streamable HTTP 客户端还会把它作为 `Mcp-Param-<name>` 请求头发送，modern 传输把它交给 SDK：省略该头或该头与参数不一致的调用以 `-32020` 被拒绝，因此该头对该工具是强制的（仅限 schema 类型为 `string`、`integer`、`boolean` 的参数，含枚举；其他类型启动时拒绝）。该关键字由 2026-07-28 修订版定义，但 schema 生成器是共享的，因此旧版和无状态服务端也会发布它。更早修订版的客户端忽略未知关键字，类型限制在每种服务端上都在启动时生效。
+
+### 与 modern 服务端相关的行为变更
+
+- **补全归属于其提示或模板**：在 modern 服务端（`spring.ai.mcp.server.protocol=MODERN`）上，被命名的提示词必须是 `@McpPrompt` 方法、URI 必须是 `@McpResource` URI 模板，否则应用启动失败，且服务端只补全提示词或模板声明的参数。其提示词或模板方法被跳过（例如返回类型不支持）的补全也会被跳过并告警。参见 [[130 Modern MCP Server Boot Starters|Completions]]。
+- **同步 provider 额外过滤**返回 `CompletableFuture` 或 `CompletionStage` 的方法（它们无法等待）。
+- **`type=ASYNC` 的 modern 服务端是例外**：它也服务非响应式方法，其流式参数是 SDK 的 `McpAsyncNotifier`。声明返回 `Flux` 的方法会让应用启动失败（一个 MCP 请求只有一个结果）；请返回结果的 `Mono`，例如 `Mono<List<String>>`。非响应式方法运行在 Reactor 的 `boundedElastic` 调度器上，或在传输以阻塞方式服务请求时（如 WebMVC 传输）运行在调用线程上。声明了另一种编程模型的通知器的方法会被跳过并告警。参见 [[130 Modern MCP Server Boot Starters|Modern MCP 服务端]]。
 
 ## 相关笔记
 

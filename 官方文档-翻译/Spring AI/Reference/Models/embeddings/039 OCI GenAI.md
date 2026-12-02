@@ -10,7 +10,7 @@ status: 已完成
 
 # OCI GenAI 嵌入 (OCI GenAI Embeddings)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/oci-genai-embeddings.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/oci-genai-embeddings.html（Spring AI 2.1.0 Reference）
 
 Oracle Cloud Infrastructure Generative AI 集成现由社区维护，更多细节请参阅[相关文档](https://github.com/oracle/spring-cloud-oracle/tree/main/spring-ai-oracle)。
 

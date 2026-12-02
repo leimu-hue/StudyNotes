@@ -10,7 +10,7 @@ status: 已完成
 
 # Google GenAI 文本嵌入 (Google GenAI Text Embedding)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/google-genai-embeddings-text.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/google-genai-embeddings-text.html（Spring AI 2.1.0 Reference）
 
 [Google GenAI 嵌入 API](https://ai.google.dev/gemini-api/docs/embeddings)通过 Gemini Developer API 或 Vertex AI 使用 Google 的嵌入模型来生成文本嵌入。本文介绍如何使用 Google GenAI 文本嵌入 API 创建文本嵌入。
 

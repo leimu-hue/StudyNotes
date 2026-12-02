@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,9 @@ status: 已完成
 
 # 对话记忆 (Chat Memory)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat-memory.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat-memory.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**：自 Spring AI 2.1 起，`ChatMemory` API（含 `MessageWindowChatMemory`、`ChatMemoryRepository` 及 JDBC/Cassandra/Neo4j/MongoDB/Redis 存储库与自动配置）及 `MessageChatMemoryAdvisor` 已弃用，计划在 3.0.0 移除，由**会话记忆（Session Memory）**取代。本文其余部分描述的仍是现有 API 的行为。迁移方案见下文「[迁移到会话记忆 (Migrating to Session Memory)](#迁移到会话记忆-migrating-to-session-memory)」一节及 [[114 Upgrade Notes|升级说明]]。
 
 大语言模型（LLM）是无状态的，也就是说它们不会保留此前交互的信息。当你想在多次交互之间维持上下文或状态时，这会成为一项限制。为解决这个问题，Spring AI 提供了对话记忆（chat memory）能力，让你能够在与 LLM 的多次交互之间存储和检索信息。
 
@@ -631,8 +633,49 @@ chatMemory.add(conversationId, response2.getResult().getOutput());
 // The response will contain "James Bond"
 ```
 
+## 迁移到会话记忆 (Migrating to Session Memory)
+
+> 译注：本节为 2.1 新增内容，原文为官方迁移指南 “Migrating to Session Memory”（https://docs.spring.io/spring-ai/reference/upgrading/session-memory.html）。
+
+会话记忆（session memory）取代了 `ChatMemory` API。会话（session）把对话保存为只追加的事件日志（append-only log of events），提示词由日志的一个视图构建，因此窗口化（windowing）或压缩（compaction）永远不会丢失已说过的内容，也永远不会把一轮对话拆开。
+
+| 对话记忆 (Chat memory) | 会话记忆 (Session memory) |
+| --- | --- |
+| `MessageChatMemoryAdvisor.builder(chatMemory)` | `SessionAdvisors.builder(sessionService)`（来自 `spring-ai-session-advisor`） |
+| `ChatMemory.CONVERSATION_ID` | `MemoryAdvisor.CONVERSATION_ID`（同一个键），或 `SessionAdvisors.session(conversationId)` |
+| `MessageWindowChatMemory`、`maxMessages` | 记忆 advisor 上的窗口、`EventFilter.lastN`，或压缩（compaction） |
+| `chatMemory.get(id)`、`add(id, messages)`、`clear(id)` | `sessionService.getActiveMessages(id)`、`appendMessage(id, message)`、`delete(id)`；需先创建会话（`findOrCreate`） |
+| `ChatMemoryRepository`、`InMemoryChatMemoryRepository` | `SessionRepository`、`InMemorySessionRepository` |
+| `JdbcChatMemoryRepository`、`spring-ai-starter-model-chat-memory-repository-jdbc` | `JdbcSessionRepository`、`spring-ai-starter-model-session-jdbc`：PostgreSQL、MySQL、MariaDB、Microsoft SQL Server 和 H2 |
+| Cassandra、Neo4j、MongoDB、Redis 存储库；HSQLDB、Oracle、SQLite 方言 | 暂无对应的会话实现；计划在 3.0.0 之前提供（届时这些模块将被移除）。在此之前，可以自行实现 `SessionRepository` 并用 `spring-ai-test` 中的 `AbstractSessionRepositoryContractTests` 自检，方言则实现 `JdbcSessionRepositoryDialect` |
+
+上下文键保持不变，因此设置 `ChatMemory.CONVERSATION_ID` 的请求可以不变地到达会话 advisor：
+
+```java
+// Before
+ChatClient chatClient = ChatClient.builder(chatModel)
+    .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+    .build();
+
+// After
+ChatClient chatClient = ChatClient.builder(chatModel)
+    .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
+    .build();
+
+chatClient.prompt()
+    .user("Hello")
+    .advisors(SessionAdvisors.session(conversationId))
+    .call()
+    .content();
+```
+
+classpath 上有 `spring-ai-starter-model-session-jdbc` 时，`SessionService` 会基于应用的 `DataSource` 自动配置。
+
+两种存储不共享表：保存在 `SPRING_AI_CHAT_MEMORY` 中的对话不会被会话记忆读取。
+
 ## 相关笔记
 
+- [[116 Session Memory]]（2.1 新增：会话记忆总览）
 - [[004 Chat Client API]]
 - [[005 Advisors]]
 - [[065 Tool Calling]]

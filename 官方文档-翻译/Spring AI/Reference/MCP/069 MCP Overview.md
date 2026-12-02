@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,13 @@ status: 已完成
 
 # MCP 概览 (MCP Overview)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **modern MCP 连接**：两个 Streamable-HTTP starter 的连接都可以使用 MCP 2026-07-28（“modern”）协议修订版；新增 Modern 服务端启动器（Modern STDIO：`spring-ai-starter-mcp-server` + `spring.ai.mcp.server.stdio=true`；Modern WebMVC：`spring-ai-starter-mcp-server-webmvc`；Modern WebFlux：`spring-ai-starter-mcp-server-webflux`，均需 `spring.ai.mcp.server.protocol=MODERN`）。
+> - 2.1 为 modern MCP 连接新增异步客户端类型；modern 服务端支持异步 API 类型。
+> - **补全归属变更（2.1.0-RC2 → GA）**：modern 服务端的 completion 不再由独立的 `List<SyncCompletionRegistration>` Bean / `McpSyncCompletionRepository` 提供，而是归属于其提示或资源模板（`withCompletionHandler`）。
 
 > **提示**：**刚接触 MCP？** 请先阅读 [[109 Getting Started with MCP|MCP 入门]]指南，其中提供了快速介绍和动手示例。
 

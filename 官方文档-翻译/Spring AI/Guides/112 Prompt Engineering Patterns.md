@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 提示工程模式 (Prompt Engineering Patterns)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/prompt-engineering-patterns.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/prompt-engineering-patterns.html（Spring AI 2.1.0 Reference）
 
 基于这份全面的 [Prompt Engineering 指南 (Prompt Engineering Guide)](https://www.kaggle.com/whitepaper-prompt-engineering)，本文给出提示工程（Prompt Engineering）技术的实用实现。该指南涵盖有效提示工程的理论、原则与模式，而本文则演示如何使用 Spring AI 的流畅式 [[004 Chat Client API|ChatClient API]] 把这些概念转化为可运行的 Java 代码。本文使用的示例源码位于：[Prompt Engineering Patterns Examples](https://github.com/spring-projects/spring-ai-examples/tree/main/prompt-engineering/prompt-engineering-patterns)。
 
@@ -133,8 +133,6 @@ String result = chatClient.prompt("...")
 // Using Anthropic-specific options
 AnthropicChatOptions anthropicOptions = AnthropicChatOptions.builder()
         .model("claude-sonnet-4-6")
-        .temperature(0.2)
-        .topK(40)                   // Anthropic-specific parameter
         .thinkingEnabled(1000)                              // Anthropic-specific thinking configuration
         .build();
 

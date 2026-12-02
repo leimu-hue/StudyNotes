@@ -10,7 +10,7 @@ status: 已完成
 
 # Pinecone (Pinecone)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/pinecone.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/pinecone.html（Spring AI 2.1.0 Reference）
 
 本节带你完成把 Pinecone `VectorStore` 配置为存储文档向量嵌入并执行相似度搜索的全过程。
 

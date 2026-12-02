@@ -10,7 +10,7 @@ status: 已完成
 
 # ChatModel 工具调用 (ChatModel Tool Calling)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/tools/chatmodel-tool-calling.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/tools/chatmodel-tool-calling.html（Spring AI 2.1.0 Reference）
 
 `ChatModel` 是与对话提供商交互的底层请求/响应接口。它接受工具定义、把它们发送给模型，并返回模型的响应。该响应中的工具调用**不会**被自动执行——那是调用方的责任。
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 可观测性 (Observability)
 
-> 原文：https://docs.spring.io/spring-ai/reference/observability/index.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/observability/index.html（Spring AI 2.1.0 Reference）
 
 Spring AI 建立在 Spring 生态的可观测性特性之上，用于提供对 AI 相关操作的洞察。它为核心组件提供指标（metrics）与追踪（tracing）能力：`ChatClient`（包括 `Advisor`）、`ChatModel`、`EmbeddingModel`、`ImageModel` 和 `VectorStore`。
 
@@ -231,7 +231,7 @@ Spring AI 支持记录图像提示词数据，这在排查问题场景中很有�
 
 ## 文本转语音模型 (Text-to-Speech Model)
 
-> **注意**：目前，可观测性特性仅支持以下 AI 模型提供商的 `TextToSpeechModel` 实现：OpenAI、ElevenLabs。
+> **注意**：目前，可观测性特性仅支持以下 AI 模型提供商的 `TextToSpeechModel` 实现：OpenAI、ElevenLabs、Google GenAI。
 
 在文本转语音模型方法调用上会记录 `gen_ai.client.operation` observation，`call` 与 `stream` 都包括在内（一次流式调用是一个 observation，从订阅开始到流结束）。它们度量方法完成所耗费的时间，并传播相关的追踪信息。
 
@@ -266,7 +266,7 @@ Spring AI 支持记录该文本，这在排查问题场景中很有用。当追�
 
 ## 转录模型 (Transcription Model)
 
-> **注意**：目前，可观测性特性仅支持以下 AI 模型提供商的 `TranscriptionModel` 实现：OpenAI。
+> **注意**：目前，可观测性特性仅支持以下 AI 模型提供商的 `TranscriptionModel` 实现：OpenAI、Google GenAI。
 
 在转录模型方法调用上会记录 `gen_ai.client.operation` observation，`call` 与 `stream` 都包括在内。它们度量方法完成所耗费的时间，并传播相关的追踪信息。
 
@@ -302,13 +302,13 @@ Spring AI 支持记录该转录文本，这在排查问题场景中很有用。�
 
 Spring AI 中所有向量存储实现都经过插桩，以通过 Micrometer 提供指标与分布式追踪数据。
 
-在与向量存储交互时会记录 `db.vector.client.operation` observation。它们度量 `query`、`add` 和 `remove` 操作所耗费的时间，并传播相关的追踪信息。
+在与向量存储交互时会记录 `db.vector.client.operation` observation。它们度量 `query`、`add`、`upsert` 和 `delete` 操作所耗费的时间，并传播相关的追踪信息。
 
 **低基数键（Low Cardinality Keys）**
 
 | 名称 | 说明 |
 | --- | --- |
-| `db.operation.name` | 正在执行的操作或命令名称。取值为 `add`、`delete` 或 `query` 之一。 |
+| `db.operation.name` | 正在执行的操作或命令名称。取值为 `add`、`upsert`、`delete` 或 `query` 之一。 |
 | `db.system` | 由客户端插桩识别出的数据库管理系统（DBMS）产品。取值为 `pg_vector`、`azure`、`cassandra`、`chroma`、`elasticsearch`、`milvus`、`neo4j`、`opensearch`、`qdrant`、`redis`、`typesense`、`weaviate`、`pinecone`、`oracle`、`mongodb`、`gemfire`、`simple` 之一。 |
 | `spring.ai.kind` | Spring AI 中框架 API 的类型：`vector_store`。 |
 
@@ -401,7 +401,7 @@ Spring AI 使用 Micrometer。基础指标名使用点号（例如 `gen_ai.clien
 
 | 指标名称 | 类型 | 单位 | 说明 |
 | --- | --- | --- | --- |
-| `db_vector_client_operation_seconds_sum` | Timer | seconds | 在向量存储操作（add/delete/query）中耗费的总时间 |
+| `db_vector_client_operation_seconds_sum` | Timer | seconds | 在向量存储操作（add/upsert/delete/query）中耗费的总时间 |
 | `db_vector_client_operation_seconds_count` | Counter | count | 已完成的向量存储操作数量 |
 | `db_vector_client_operation_seconds_max` | Gauge | seconds | 观测到的向量存储操作最大耗时 |
 | `db_vector_client_operation_active_count` | Gauge | count | 当前正在执行中的向量存储操作数量 |
@@ -410,7 +410,7 @@ Spring AI 使用 Micrometer。基础指标名使用点号（例如 `gen_ai.clien
 
 | 标签 | 含义 |
 | --- | --- |
-| `db_operation_name` | 操作类型（`add`、`delete`、`query`） |
+| `db_operation_name` | 操作类型（`add`、`upsert`、`delete`、`query`） |
 | `db_system` | 向量数据库/提供商（`redis`、`chroma`、`pgvector` 等） |
 | `spring_ai_kind` | `vector_store` |
 
@@ -420,6 +420,30 @@ Spring AI 使用 Micrometer。基础指标名使用点号（例如 `gen_ai.clien
 - **已完成（Completed，`*_seconds_sum|count|max`）**——已结束操作的统计量：
   - `_seconds_sum / _seconds_count` → 平均延迟
   - `_seconds_max` → 自上次抓取以来的最高水位（受 registry 行为影响）
+
+## 决策模型 (Decision Model) — 2.1 新增
+
+`gen_ai.client.operation` 观测记录在决策模型方法调用上，操作名为 `decision`。它们度量方法完成所耗费的时间并传播相关追踪信息。带多个问题的一个请求就是一次操作：其时长和 token 用量只记录一次。决策请求不携带生成参数，因此不记录任何生成参数。
+
+低基数键 (Low Cardinality Keys)：
+
+| 名称 | 说明 |
+| --- | --- |
+| `gen_ai.operation.name` | 正在执行的操作名称，恒为 `decision`。 |
+| `gen_ai.system` | 客户端 instrumentation 识别的模型提供商。 |
+| `gen_ai.request.model` | 请求发往的模型名称。 |
+| `gen_ai.response.model` | 生成响应的模型名称。 |
+
+高基数键 (High Cardinality Keys)：
+
+| 名称 | 说明 |
+| --- | --- |
+| `gen_ai.response.id` | AI 响应的唯一标识（提供商报告时）。 |
+| `gen_ai.usage.input_tokens` | 模型输入使用的 token 数。 |
+| `gen_ai.usage.output_tokens` | 模型输出使用的 token 数。 |
+| `gen_ai.usage.total_tokens` | 模型交互使用的总 token 数。 |
+
+> 重要：`gen_ai.client.token.usage` 指标度量单次模型调用使用的输入与输出 token 数（官方在聊天、语音合成、转录各节均新增了此说明）。
 
 ## 相关笔记
 

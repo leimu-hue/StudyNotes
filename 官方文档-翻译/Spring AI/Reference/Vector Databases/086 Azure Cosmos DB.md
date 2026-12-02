@@ -10,7 +10,7 @@ status: 已完成
 
 # Azure Cosmos DB (Azure Cosmos DB)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/azure-cosmos-db.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/azure-cosmos-db.html（Spring AI 2.1.0 Reference）
 
 Azure Cosmos DB 向量存储集成现在由社区维护，更多细节请参阅[相关文档](https://azurecosmosdb.github.io/spring-ai/docs/index.html)。
 

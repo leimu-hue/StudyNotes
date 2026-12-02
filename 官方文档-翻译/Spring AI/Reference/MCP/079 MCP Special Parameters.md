@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # MCP 特殊参数 (MCP Special Parameters)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-special-params.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-special-params.html（Spring AI 2.1.0 Reference）
 
 MCP 注解支持若干特殊参数类型，为带注解的方法提供附加上下文与功能。这些参数由框架自动注入，并从 JSON schema 生成中排除。
 
@@ -560,6 +560,31 @@ public String capabilityAware(
 - [[078 MCP Server Annotations|服务端注解]]
 - [[077 MCP Client Annotations|客户端注解]]
 - [[080 MCP Annotations Examples|示例]]
+
+## 2.1 变更与新增
+
+### modern 服务端上的请求上下文
+
+modern 服务端（`spring.ai.mcp.server.protocol=MODERN`）没有可回调的会话，因此它会跳过声明 `McpSyncRequestContext`、`McpAsyncRequestContext` 或 server exchange 的方法并告警。请改声明 `McpModernRequestContext`，进度则用 SDK 通知器，参见 [[130 Modern MCP Server Boot Starters|Request Context]]。
+
+### ToolContext（2.1 新增）
+
+客户端的 `@McpElicitation` 与 `@McpProgress` 方法可以接受它们所服务的工具调用的 `ToolContext`，作为附加参数。它持有应用随聊天请求传入的条目，例如 `chatClient.prompt(...).toolContext(Map.of("user", userName))`，因此 handler 知道某个请求属于哪个调用方。示例使用 `io.modelcontextprotocol.modern.McpSchema` 的 modern schema 类型；handler 也可以使用 `io.modelcontextprotocol.spec.McpSchema` 的旧版类型：
+
+```java
+@McpElicitation(clients = "tickets")
+public ElicitResult confirm(ElicitFormRequest request, ToolContext toolContext) {
+    String user = (String) toolContext.getContext().get("user");
+    boolean confirmed = askUser(user, request.message());
+    return confirmed ? ElicitResult.accept(Map.of("confirmed", true)) : ElicitResult.decline();
+}
+```
+
+`ToolContext` 在使用 MCP 2026-07-28（“modern”）协议修订版的连接上设置，两种客户端类型都适用。对旧版连接（其 elicitation 请求和进度通知不与工具调用绑定）以及应用直接使用的 modern 客户端，它为 `null`。参见 [[070 MCP Client Boot Starters|Elicitation and Progress Handlers]]。
+
+### 可注入类型顺序补充
+
+特殊参数可注入类型顺序新增第 7 项：`ToolContext`——工具调用的工具上下文（仅客户端 `@McpElicitation` 与 `@McpProgress` 方法）。modern 服务端注入自己的类型取代第 3、4 项：`McpModernRequestContext`、SDK 的 `McpRequestContext`、`McpSyncNotifier` 或 `McpAsyncNotifier`，以及 modern 的 `CallToolRequest`、`ReadResourceRequest` 或 `GetPromptRequest`。参见 [[130 Modern MCP Server Boot Starters|Tools, Resources, Prompts and Completions]]。
 
 ## 相关笔记
 

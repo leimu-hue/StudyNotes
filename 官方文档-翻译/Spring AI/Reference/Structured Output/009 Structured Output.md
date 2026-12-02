@@ -10,7 +10,7 @@ status: 已完成
 
 # 结构化输出 (Structured Output)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output.html（Spring AI 2.1.0 Reference）
 
 大语言模型是「文本进、文本出」的系统。当下游代码需要基于某个字段进行路由、持久化某个值，或根据结果进行分支判断时，这段文本就必须变成一个带类型的记录（typed record）。**结构化输出 (Structured Output)** 正是弥合这一鸿沟的桥梁：引导模型生成符合给定 schema 的文本，再由应用将其解析回带类型的对象，代码库中的其余部分就可以像对待任何其他领域类型一样对待它。
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # Chroma (Chroma)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/chroma.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/chroma.html（Spring AI 2.1.0 Reference）
 
 本节将引导你配置 Chroma `VectorStore`，以存储文档嵌入并执行相似度搜索。
 
@@ -293,6 +293,16 @@ docker run -it --rm --name chroma -p 8000:8000 ghcr.io/chroma-core/chroma:1.0.0
 ```
 
 这会在 <http://localhost:8000/api/v1> 启动一个 chroma 存储。
+
+## Upsert 支持 (Upsert support) — 2.1 新增
+
+`ChromaVectorStore` 实现了 `upsert(List<EmbeddedDocument>)`，因此你可以把文档连同在别处计算的嵌入向量一起写入，而不必让存储做嵌入。再次写入相同 id 会替换已有文档，因此用稳定 id 重跑不会产生重复。
+
+Chroma 会用它看到的第一个嵌入向量固定新集合的向量维度——无论是写入还是搜索查询。存储从集合读取该维度，因此只有在首次写入或搜索之后才能校验向量维度。请确保发往空集合的第一个向量维度正确，因为 Chroma 会保留它并拒绝其他维度。
+
+Chroma 无法在单次写入中替换文档的元数据。存储会先读取每个 id 已存储的键，然后在写入中移除新元数据未包含的键。如果两个写入者同时 upsert 同一 id，文本和嵌入向量由最后写入者胜出，但另一个写入者添加的元数据键可能残留。不同 id 的 upsert 不受影响。
+
+详见 [[084 Vector Databases|写入用户提供的嵌入向量 (Writing User-Supplied Embeddings)]]。
 
 ## 相关笔记
 

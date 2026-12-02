@@ -10,7 +10,7 @@ status: 已完成
 
 # 向量嵌入模型 (Embedding Models)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings.html（Spring AI 2.1.0 Reference）
 
 向量嵌入（Embeddings）是文本、图像或视频的数值表示，它捕捉了各个输入之间的关系。
 

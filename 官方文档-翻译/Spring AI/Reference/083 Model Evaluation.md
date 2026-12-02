@@ -10,7 +10,7 @@ status: 已完成
 
 # 模型评估 (Model Evaluation)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/testing.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/testing.html（Spring AI 2.1.0 Reference）
 
 测试 AI 应用需要评估生成的内容，以确保 AI 模型没有产生幻觉响应。
 

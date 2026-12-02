@@ -10,7 +10,7 @@ status: 已完成
 
 # 动态工具发现 (Dynamic Tool Discovery)
 
-> 原文：https://docs.spring.io/spring-ai/reference/guides/dynamic-tool-search.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/guides/dynamic-tool-search.html（Spring AI 2.1.0 Reference）
 
 随着 AI Agent 接入越来越多的服务——Slack、GitHub、Jira、MCP 服务端——工具库会迅速膨胀。一个典型的多服务端（multi-server）环境很容易拥有 50+ 个工具，在对话尚未开始前就消耗掉大量 token。更糟的是，当模型面对 30+ 个名称相似的工具时，工具选择的准确率会下降。
 

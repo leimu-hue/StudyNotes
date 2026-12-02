@@ -1,6 +1,6 @@
 ---
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,15 @@ status: 已完成
 
 # 聊天客户端 API (Chat Client API)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chatclient.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chatclient.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **新增 Finish Reason 类别**：`ChatGenerationMetadata.getFinishReasonCategory()` 把提供商的 finish reason 归一化为 `FinishReasonCategory`（`COMPLETED`/`TRUNCATED`/`TOOL_CALL`/`FILTERED`/`OTHER`/`UNSPECIFIED`），`ChatResponse.hasFinishReasonCategory(...)` 检查响应的所有生成；`getFinishReason()` 仍返回提供商原始名称。
+> - **`entity(...)` 对被过滤响应抛异常**：当生成以 `FILTERED` 类别结束（如 `content_filter`、`refusal`、`SAFETY`）且文本为空或无法转换时，`entity(...)` 抛出 `ContentFilteredException`（携带 finish reason、文本和响应）；`responseEntity(...)` 返回实体为 `null` 的响应。
+> - **Guardrail 拒答被标记**：`SafeGuardAdvisor` 的失败响应 finish reason 为 `GuardrailRefusal.FINISH_REASON`（`guardrailRefusal`），`entity(...)` 对它抛出 `GuardrailRefusalException`（`ContentFilteredException` 子类，用 `getRefusal()` 读取拒答）。
+> - **`StructuredOutputValidationAdvisor`** 不再对被过滤/拒答响应重复请求模型。
+> - **对话记忆弃用**：`MessageChatMemoryAdvisor` 等 `ChatMemory` API 自 2.1 起弃用，改用会话记忆（Session Memory），参见 [[064 Chat Memory|对话记忆]]。
 
 `ChatClient` 提供了一个流畅式（fluent）API，用于与 AI 模型通信。它同时支持同步和流式（streaming）两种编程模型。
 

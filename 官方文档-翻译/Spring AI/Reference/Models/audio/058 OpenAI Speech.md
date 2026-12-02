@@ -10,7 +10,7 @@ status: 已完成
 
 # OpenAI 语音合成 (OpenAI Speech)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/audio/speech/openai-speech.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/audio/speech/openai-speech.html（Spring AI 2.1.0 Reference）
 
 ## 简介 (Introduction)
 

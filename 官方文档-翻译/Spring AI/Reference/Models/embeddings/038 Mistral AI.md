@@ -10,7 +10,7 @@ status: 已完成
 
 # Mistral AI 嵌入 (Mistral AI Embeddings)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/mistralai-embeddings.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/mistralai-embeddings.html（Spring AI 2.1.0 Reference）
 
 Spring AI 支持 Mistral AI 的文本嵌入模型。向量嵌入是文本的向量化表示，通过在高维向量空间中的位置来捕捉段落的语义含义。Mistral AI 嵌入 API 为文本提供前沿、先进的嵌入，可用于许多 NLP 任务。
 

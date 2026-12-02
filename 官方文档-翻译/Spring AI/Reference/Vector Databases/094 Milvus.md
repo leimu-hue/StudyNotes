@@ -10,7 +10,7 @@ status: 已完成
 
 # Milvus (Milvus)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/milvus.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/milvus.html（Spring AI 2.1.0 Reference）
 
 [Milvus](https://milvus.io/) 是一个开源向量数据库，在数据科学与机器学习领域获得了广泛关注。其突出特性之一是强大的向量索引与查询支持。Milvus 采用最先进的前沿算法加速搜索过程，即使在处理大规模数据集时，检索相似向量也极为高效。
 

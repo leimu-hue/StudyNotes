@@ -10,7 +10,7 @@ status: 已完成
 
 # LLM 评委评估 (LLM-as-a-Judge Evaluation)
 
-> 原文：https://docs.spring.io/spring-ai/reference/guides/llm-as-judge.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/guides/llm-as-judge.html（Spring AI 2.1.0 Reference）
 
 评估大语言模型（LLM）输出这一难题，对于众所周知具有非确定性的 AI 应用而言至关重要，尤其是当它们进入生产环境之后。传统指标如 ROUGE 与 BLEU，在评估现代 LLM 所产生的细腻、依赖上下文的响应时力不从心。人工评估虽然准确，但昂贵、缓慢且无法扩展。
 

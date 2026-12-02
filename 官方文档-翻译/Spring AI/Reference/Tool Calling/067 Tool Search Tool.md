@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 工具搜索工具 (Tool Search Tool)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/tools/tool-search-tool.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/tools/tool-search-tool.html（Spring AI 2.1.0 Reference）
 
 随着 AI 智能体接入越来越多的服务——Slack、GitHub、Jira、MCP 服务端——工具库会迅速膨胀。一个典型的多服务端配置很容易聚合出 50 个以上的工具，在任何对话开始之前就消耗 **55,000 以上 token**。当模型面对 30 个以上名称相似的工具时，工具选择准确率也会下降。
 
@@ -114,7 +114,7 @@ ChatClient chatClient = ChatClient.builder(chatModel)
 
 // 4. Make a request — supply a session ID via the advisor context
 String answer = chatClient.prompt("Help me plan what to wear today in Amsterdam")
-    .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "user-42-session"))
+    .advisors(a -> a.param(MemoryAdvisor.CONVERSATION_ID, "user-42-session"))
     .call()
     .content();
 ```
@@ -123,11 +123,11 @@ String answer = chatClient.prompt("Help me plan what to wear today in Amsterdam"
 
 `ToolSearchToolCallingAdvisor` **按会话**索引工具。会话 ID 决定了一个请求能看到哪个工具索引——这实现了多租户与多对话隔离。
 
-调用方必须在每次请求中都提供会话 ID。默认情况下，顾问器从顾问器上下文中以 `ChatMemory.CONVERSATION_ID` 键读取会话 ID：
+调用方必须在每次请求中都提供会话 ID。默认情况下，顾问器从顾问器上下文中以 `MemoryAdvisor.CONVERSATION_ID` 键读取会话 ID：
 
 ```java
 chatClient.prompt()
-    .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "user-42-session"))
+    .advisors(a -> a.param(MemoryAdvisor.CONVERSATION_ID, "user-42-session"))
     .user("...")
     .call()
     .content();
@@ -142,17 +142,18 @@ var advisor = ToolSearchToolCallingAdvisor.builder()
     .build();
 ```
 
-> **注意**：如果记忆顾问器已按对话 ID 配置（配合 `MessageChatMemoryAdvisor` 的标准模式），那么同一个键已经在上下文中了——借助这套记忆配置，你「免费」获得了会话作用域。
+> **注意**：如果记忆顾问器已按对话 ID 配置（配合 `SessionAdvisors` 或已弃用的 `MessageChatMemoryAdvisor` 的标准模式），那么同一个键已经在上下文中了——借助这套记忆配置，你「免费」获得了会话作用域。
 
 ## 搜索策略 (Search Strategies)
 
-`ToolIndex` 接口抽象了搜索实现。开箱提供了三种策略：
+`ToolIndex` 接口抽象了搜索实现。开箱提供了四种策略：
 
 | 策略 | 实现 | 最适合 |
 | --- | --- | --- |
 | **语义（Semantic）** | `VectorToolIndex` | 自然语言查询、模糊匹配、新颖表述——当调用方描述自己需要什么而非点名工具时 |
 | **关键词（Keyword）** | `LuceneToolIndex` | 精确词项匹配、快速检索、已知词汇表 |
 | **正则（Regex）** | `RegexToolIndex` | 工具名模式（例如 `get_*_data`）；无依赖的轻量默认项 |
+| **决策（Decision）** | `DecisionToolIndex` | 从自然语言请求中挑出合适的工具，没有合适工具时拒绝返回；需要一个 `DecisionModel` |
 
 ### `VectorToolIndex`（语义）(`VectorToolIndex` (Semantic))
 
@@ -204,7 +205,7 @@ ToolIndex regexToolIndex() {
 | `maxResults(Integer)` | 每次 `toolSearchTool` 调用返回的最大工具引用数。为 `null` 时由 LLM 决定（内置工具描述中提示为 5）。 | `null` |
 | `systemMessageSuffix(String)` | 追加到系统消息的自定义提示词后缀，用于指示模型如何使用 `toolSearchTool`。 | 内置模板（见 `DEFAULT_SYSTEM_PROMPT_SUFFIX.md`） |
 | `referenceToolNameAccumulation(boolean)` | 为 `true` 时，此前所有 `toolSearchTool` 调用中发现的工具名会被累积并注入。为 `false` 时，只使用最近一轮的结果（包括该轮中所有并行的 `toolSearchTool` 调用）。 | `true` |
-| `sessionIdKeyName(String)` | 用于查找对话/会话 ID 的顾问器上下文键。 | `ChatMemory.CONVERSATION_ID` |
+| `sessionIdKeyName(String)` | 用于查找对话/会话 ID 的顾问器上下文键。 | `MemoryAdvisor.CONVERSATION_ID` |
 | `evictionStrategy(ToolIndexEvictionStrategy)` | 决定何时释放会话工具索引。参见[索引逐出](#索引逐出-index-eviction)。 | `LruEvictionStrategy(1000)` |
 
 ## `ToolIndex` API
@@ -233,6 +234,64 @@ public interface ToolIndex {
 ```
 
 每个操作都以 `sessionId` 划分作用域。当你需要自定义搜索策略时——例如带基于角色过滤的数据库支撑目录，或一个带缓存的远程工具注册表——请直接实现 `ToolIndex`。
+
+### `DecisionToolIndex`（决策）(`DecisionToolIndex` (Decision)) — 2.1 新增
+
+使用[[125 Decision Models|决策模型 (decision model)]]从请求中挑出合适的工具，而不是匹配关键词或嵌入向量。当请求与工具描述共享的词汇很少、或“不返回任何工具”好过“返回错误工具”时最合适。
+
+关键词和向量索引总是返回最接近的匹配，哪怕没有工具能处理该请求；`DecisionToolIndex` 可以什么都不返回。每次搜索它在一次调用中问模型两个问题：
+
+- 哪个工具最符合该请求？
+- 这些工具中到底有没有符合该请求的？
+
+如果模型对第二个答案的置信度低于适用性阈值（applicability threshold），搜索不返回任何工具。
+
+```java
+@Bean
+ToolIndex decisionToolIndex(DecisionModel decisionModel) {
+    return DecisionToolIndex.builder(decisionModel)
+            .applicabilityThreshold(0.5)   // how confident the model must be that some tool fits
+            .minimumRelevance(0.0)         // drop tools with a lower probability
+            .build();
+}
+```
+
+| Builder 方法 | 默认值 | 说明 |
+| --- | --- | --- |
+| `applicabilityThreshold(double)` | `0.5` | 模型必须有多确定“至少有一个工具符合”才返回工具。低于此值时不返回任何工具。当调用错误工具比不调用更糟时调高它。 |
+| `minimumRelevance(double)` | `0.0` | 工具需要的最低概率。为零时，模型给出概率大于零的每个工具都会返回。 |
+| `options(DecisionOptions)` | 模型的默认值 | 随每次模型调用发送的选项，例如模型名称。 |
+
+每个返回的工具都带有模型给出的概率作为其 `relevanceScore()`。模型选中的工具排在最前，除非其概率低于 `minimumRelevance` 否则返回；其余工具按概率排序，只返回概率大于零的。因此一个明确的请求返回的工具往往少于 `maxResults`（默认十个）。
+
+例如 “bill Acme Corp for last month” 能找到 `createInvoice`，尽管它与工具不共享任何词；而 “what is the capital of Peru” 不返回任何工具。
+
+还有几点需要知道：
+
+- 请求上的 `categoryFilter` 把搜索限制在名称或描述包含它的工具上，没有工具匹配时被忽略。
+- 当会话只有一个工具时，只问模型该工具是否符合，该概率即其得分。
+- 未知或空的会话不调用模型就返回空。
+- 模型拒答时不返回任何工具。
+
+每次搜索都会把会话中的所有工具发给模型。这对几十个工具效果良好，但提示词随每个工具增长。有数百个工具时，请先用更廉价的索引（如 `VectorToolIndex`）初筛，再让 `DecisionToolIndex` 从候选中挑选。
+
+**相关配置属性**：
+
+| 属性 | 说明 | 默认值 |
+| --- | --- | --- |
+| `spring.ai.chat.client.tool-search-advisor.tool-index-type` | `ToolIndex` 实现：`regex`、`lucene`、`vector` 或 `decision`。 | `regex` |
+| `spring.ai.chat.client.tool-search-advisor.decision.applicability-threshold` | 决策模型必须有多确定“至少一个工具符合”才返回工具。适用于 `tool-index-type=decision`。 | `0.5` |
+| `spring.ai.chat.client.tool-search-advisor.decision.minimum-relevance` | 工具需要的最低概率。适用于 `tool-index-type=decision`。 | `0.0` |
+
+只在模型确定有工具符合时才返回工具的决策索引配置示例（需要 `DecisionModel` Bean）：
+
+```properties
+spring.ai.chat.client.tool-search-advisor.enabled=true
+spring.ai.chat.client.tool-search-advisor.tool-index-type=decision
+spring.ai.chat.client.tool-search-advisor.decision.applicability-threshold=0.7
+```
+
+另见 [[129 Tool Call Confirmation#工具搜索-tool-search-tool|工具调用确认：工具搜索工具]]——披露的工具需要人工确认时暂停循环。
 
 ## 索引逐出 (Index Eviction)
 

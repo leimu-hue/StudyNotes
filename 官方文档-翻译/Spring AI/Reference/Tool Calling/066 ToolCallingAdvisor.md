@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # ToolCallingAdvisor (ToolCallingAdvisor)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/tools/tool-calling-advisor.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/tools/tool-calling-advisor.html（Spring AI 2.1.0 Reference）
 
 `ToolCallingAdvisor` 是 Spring AI 2.0 中掌握工具执行生命周期的递归顾问器。它由 `DefaultChatClient` 自动注册，并驱动请求/响应循环，直到模型产生一个不含工具调用的响应。
 
@@ -360,6 +360,20 @@ chatClient.prompt("What day is tomorrow?")
 - [[067 Tool Search Tool|工具搜索工具]]——`ToolSearchToolCallingAdvisor`，一个实现渐进式工具披露的具体子类
 - [[006 Recursive Advisors|递归顾问器]]——底层的递归顾问器模式
 - [[005 Advisors|Advisors]]——更宽泛的顾问器体系
+
+## 2.1 变更与新增
+
+> 注意：`MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起弃用、3.0.0 移除，改用[[116 Session Memory|会话记忆 (session memory)]]；参见 [[064 Chat Memory#迁移到会话记忆-migrating-to-session-memory|迁移到会话记忆]]。
+
+### 流式行为修正
+
+`ToolCallObservingAdvisor` 每次迭代都运行；主调用方收不到工具调用分片，因为 `ToolCallingAdvisor` 会把它们从返回的流中过滤掉。但流式调用方仍会收到**工具调用参数增量**——它们不是工具调用（参见 [[065 Tool Calling|流式工具调用参数 (Streaming Tool Call Arguments)]]）。
+
+### 为确认而暂停 (Pausing for Confirmation)
+
+当 `ToolCallingManager` 通过抛出 `ToolCallConfirmationRequiredException` 报告某个工具调用需要人工确认时，`ToolCallingAdvisor` 停止循环、不运行该回复的任何调用。它把回复返回给调用方，并在响应元数据的 `ToolCallDecisions.AWAITING_DECISION_METADATA_KEY` 下携带等待决策的调用的键。流式时，最后一个分片携带工具调用和这些键，并保留回复的 finish reason。
+
+循环暂停期间 advisor 不保留任何状态。应用通过 `ToolCallingManager` 运行决策，并把工具结果作为下一条请求发送，从而开启新的循环。哪些调用需要确认配置在管理器上，而不是 advisor 上。参见 [[129 Tool Call Confirmation|工具调用确认 (Tool Call Confirmation)]]。
 
 ## 相关笔记
 

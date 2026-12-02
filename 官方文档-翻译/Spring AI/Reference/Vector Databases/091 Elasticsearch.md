@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # Elasticsearch (Elasticsearch)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/elasticsearch.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/elasticsearch.html（Spring AI 2.1.0 Reference）
 
 本节将引导你配置 Elasticsearch `VectorStore`，以存储文档嵌入并执行相似度搜索。
 
@@ -263,6 +263,12 @@ if (nativeClient.isPresent()) {
 ```
 
 原生客户端让你可以使用 Elasticsearch 特有的功能与操作，这些可能并未通过 `VectorStore` 接口暴露出来。
+
+## Upsert 支持 (Upsert support) — 2.1 新增
+
+`ElasticsearchVectorStore` 实现了 `upsert(List<EmbeddedDocument>)`，因此你可以把文档连同在别处计算的嵌入向量一起写入，而不必让存储做嵌入。再次写入相同 id 会替换已有行，因此用稳定 id 重跑不会产生重复。
+
+详见 [[084 Vector Databases|写入用户提供的嵌入向量 (Writing User-Supplied Embeddings)]]。
 
 ## 相关笔记
 

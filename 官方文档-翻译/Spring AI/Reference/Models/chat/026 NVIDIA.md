@@ -10,7 +10,7 @@ status: 已完成
 
 # NVIDIA 对话模型 (NVIDIA Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/nvidia-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/nvidia-chat.html（Spring AI 2.1.0 Reference）
 
 [NVIDIA LLM API](https://docs.api.nvidia.com/nim/reference/llm-apis) 是一个代理式 AI 推理引擎，提供来自[各类提供商](https://docs.api.nvidia.com/nim/reference/llm-apis#models)的丰富模型。
 

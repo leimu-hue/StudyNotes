@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # OpenSearch (OpenSearch)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/opensearch.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/opensearch.html（Spring AI 2.1.0 Reference）
 
 本节带你完成把 `OpenSearchVectorStore` 配置为存储文档向量嵌入并执行相似度搜索的全过程。
 
@@ -253,6 +253,22 @@ if (nativeClient.isPresent()) {
 ```
 
 原生客户端让你可以使用 `VectorStore` 接口未暴露的 OpenSearch 专有特性与操作。
+
+## Upsert 支持与自定义映射（2.1 新增）
+
+### Upsert 支持 (Upsert support)
+
+`OpenSearchVectorStore` 实现了 `upsert(List<EmbeddedDocument>)`，因此你可以把文档连同在别处计算的嵌入向量一起写入，而不必让存储做嵌入。再次写入相同 id 会替换已有文档，因此用稳定 id 重跑不会产生重复。upsert 需要 `manageDocumentIds` 为 `true`（默认值），因为关闭后 OpenSearch 自行生成 id，无法按 id 替换文档。
+
+### `dimensions` 属性语义细化
+
+`spring.ai.vectorstore.opensearch.dimensions` 现在是“用于校验、内置索引映射以及自定义映射中维度占位符的向量维度”：未设置时，新建的内置近似（approximate）映射使用 1536；精确（exact）映射和自定义映射占位符使用嵌入模型的维度；自定义映射中写死的维度保持不变；对已存在的索引，未设置的维度从其映射读取（不再是固定默认 `1536`）。
+
+### 自定义映射 (Custom Mappings)
+
+用 `mappingJson` 或 `spring.ai.vectorstore.opensearch.mapping-json` 设置的自定义映射只在存储创建索引时使用，不改变已有索引。映射中的固定维度（如 `"dimension": 4`）创建只接受四维向量的字段。如果你还配置了 `dimensions`，请把它设为相同值：它控制校验但不会改写映射中的固定维度。要让存储填入维度，写 `"dimension": %s`，它会变成配置的 `dimensions`（未配置时为嵌入模型的维度）。要在不调用嵌入模型的情况下创建索引，请显式配置 `dimensions`。
+
+详见 [[084 Vector Databases|写入用户提供的嵌入向量 (Writing User-Supplied Embeddings)]]。
 
 ## 相关笔记
 

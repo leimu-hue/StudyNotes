@@ -1,6 +1,6 @@
 ---
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 提示词 (Prompts)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/prompt.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/prompt.html（Spring AI 2.1.0 Reference）
 
 提示词 (Prompt) 是引导 AI 模型生成特定输出的输入。提示词的设计与措辞会显著影响模型的回答。
 
@@ -359,6 +359,20 @@ SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate(systemResou
 - 模型限制 (Model Limits)：不同的 AI 模型有不同的令牌限制，这定义了它们的「上下文窗口 (Context Window)」——一次能处理的最大信息量。例如，GPT-3 的限制是 4K 令牌，而 Claude 2 和 Meta Llama 2 等其他模型的限制是 100K 令牌，一些研究模型甚至能处理多达 100 万个令牌。
 - 上下文窗口 (Context Window)：模型的令牌限制决定了其上下文窗口。超出此限制的输入不会被模型处理。只发送处理所需的最小有效信息集至关重要。例如，当询问 "Hamlet" 时，没有必要包含莎士比亚其他所有作品的令牌。
 - 响应元数据 (Response Metadata)：AI 模型响应的元数据包含所使用的令牌数量，这是管理使用量和成本的重要信息。
+
+## 消息部件 (Message Parts) — 2.1 变更
+
+`AbstractMessage` 的所有子类把内容保存为有序的 `MessagePart` 条目列表，通过 `getParts()` 获取。`getText()` 拼接 `TextPart` 条目，`getMedia()`（`UserMessage` 上）按部件顺序选取 `MediaPart` 条目，因此这两个访问器仍是部件之上的有效视图。文本与媒体因此可以在用户消息中交错：按希望送达模型的顺序添加部件。
+
+```java
+UserMessage message = UserMessage.builder()
+    .part(TextPart.of("What is in this picture?"))
+    .part(MediaPart.of(image))
+    .part(TextPart.of("Answer in one sentence."))
+    .build();
+```
+
+`text(...)` 与 `media(...)` builder 方法继续可用，并替换对应的部件，因此通过 `mutate().text(...)` 改写问题的 advisor 会保留媒体。不显式使用部件的 builder 产生遗留顺序：文本在前、媒体在后。`AssistantMessage` 的 builder 遵循同样的规则：`content(...)`、`toolCalls(...)`、`media(...)` 就地替换文本、工具调用和媒体部件，因此 `mutate().content(...)` 改写文本而不移动推理或工具调用，`mutate().toolCalls(List.of())` 移除工具调用。同样，`ToolResponseMessage` builder 上的 `responses(...)` 替换其工具结果部件。这些 setter 在消息构建时生效，因此也会替换在 setter 调用之后才添加到 builder 的同类型部件。当 builder 不持有某 setter 对应类型的部件时，新部件放在遗留顺序的位置：文本在工具调用和媒体部件之前，工具调用在媒体部件之前，媒体在最后。`getMedia()` 列表是不可变视图；请通过 builder 添加媒体。
 
 ## 相关笔记
 

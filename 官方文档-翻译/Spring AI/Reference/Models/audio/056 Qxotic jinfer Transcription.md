@@ -10,7 +10,7 @@ status: 已完成
 
 # Qxotic jinfer 转录 (Qxotic jinfer Transcription)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/jinfer-transcriptions.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/jinfer-transcriptions.html（Spring AI 2.1.0 Reference）
 
 [jinfer](https://qxotic.ai/jinfer) 是来自 [Qxotic AI](https://qxotic.ai) 项目的纯 JVM 推理引擎。
 `JinferTranscriptionModel` 实现了 Spring AI 的 `TranscriptionModel`。

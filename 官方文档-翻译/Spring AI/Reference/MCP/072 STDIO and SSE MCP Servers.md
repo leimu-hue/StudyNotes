@@ -10,7 +10,7 @@ status: 已完成
 
 # STDIO 与 SSE MCP 服务端 (STDIO and SSE MCP Servers)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-stdio-sse-server-boot-starter-docs.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-stdio-sse-server-boot-starter-docs.html（Spring AI 2.1.0 Reference）
 
 STDIO 与 SSE MCP 服务端支持多种传输机制，每种机制都有各自的专用启动器。
 

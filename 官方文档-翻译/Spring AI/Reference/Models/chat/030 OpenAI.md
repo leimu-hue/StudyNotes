@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,16 @@ status: 已完成
 
 # OpenAI 对话模型 (OpenAI Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/openai-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/openai-chat.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **`OpenAiChatModel` 基于消息部件构建消息**：`reasoning_content`（或 `reasoning`）→ `ReasoningPart`，content → `TextPart`，函数工具调用 → `ToolCallPart`，音频输出 → `MediaPart`；工具调用上的额外字段（如 `extra_content` 中的 Gemini thought 签名）存入 `ToolCallPart` 的 `OpaquePayload`；用户消息部件按原顺序发送（文本与媒体可交错）。
+> - 只含工具调用的 choice 不再持有空 `TextPart`；服务端在工具调用增量前后流式发送的文本不再被截断。
+> - 无负载的推理部件以 `reasoning_content` 回放；服务端拒绝该字段时可把 `replayReasoningContent` 设为 `false`。元数据键 `reasoningContent`、`openai.tool_calls.additional_properties` 已弃用，改读部件。
+> - **API 未定义的 finish reason 被保留**：如 `eos` 不再被报告为 `null`。
+> - **新增 `OpenAiConnectionDetails`**：base URL 与 API 密钥改经 Spring Boot `ConnectionDetails` 解析（默认由 `spring.ai.openai.base-url`/`api-key` 属性支撑，自定义 Bean 可取而代之），便于指向容器中的 OpenAI 兼容服务端。
+> - **新增能力**：`OpenAiResponsesChatModel` 支持 OpenAI Responses API（与 `OpenAiChatModel` 的 Chat Completions API 并列），见 [[131 OpenAI Responses API|OpenAI Responses API]]。
 
 Spring AI 支持 OpenAI 的各种 AI 语言模型。OpenAI 是 ChatGPT 背后的公司，它创造了业界领先的文本生成模型与向量嵌入模型，从而点燃了人们对 AI 驱动文本生成的兴趣。
 

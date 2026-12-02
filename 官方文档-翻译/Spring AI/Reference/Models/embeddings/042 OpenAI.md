@@ -10,7 +10,7 @@ status: 已完成
 
 # OpenAI 嵌入 (OpenAI Embeddings)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/openai-embeddings.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/openai-embeddings.html（Spring AI 2.1.0 Reference）
 
 Spring AI 支持 OpenAI 的文本嵌入模型。OpenAI 的文本嵌入衡量文本字符串之间的相关性。嵌入是由浮点数组成的向量（列表）。两个向量之间的距离衡量它们的相关程度。距离小意味着相关度高，距离大意味着相关度低。
 

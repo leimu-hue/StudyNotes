@@ -10,7 +10,7 @@ status: 已完成
 
 # Bedrock Titan 嵌入 (Amazon Bedrock Titan)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/bedrock-titan-embedding.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/bedrock-titan-embedding.html（Spring AI 2.1.0 Reference）
 
 提供 Bedrock Titan 嵌入模型（Bedrock Titan Embedding model）。[Amazon Titan](https://aws.amazon.com/bedrock/titan/) 基座模型（foundation models，FMs）通过完全托管的 API 为客户提供丰富的高性能图像模型、多模态嵌入模型和文本模型选择。Amazon Titan 模型由 AWS 创建，并在大型数据集上预训练，因此是强大、通用的模型，可用于各种用例，同时也支持负责任地使用 AI。你可以直接使用它们，也可以用你自己的数据对其进行私有化定制。
 

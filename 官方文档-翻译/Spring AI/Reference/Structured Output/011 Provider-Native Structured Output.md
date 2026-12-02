@@ -10,7 +10,7 @@ status: 已完成
 
 # 提供方原生结构化输出 (Provider-Native Structured Output)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output/native.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output/native.html（Spring AI 2.1.0 Reference）
 
 默认情况下，[[009 Structured Output|`.entity(…)`]] 会将 JSON Schema 以文本指令的形式追加到 prompt 中。这是一种 *响应侧（response-side）* 方式：要求模型遵守格式，之后再对响应进行解析。
 

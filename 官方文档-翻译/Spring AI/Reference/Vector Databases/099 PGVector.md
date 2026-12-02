@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,12 @@ status: 已完成
 
 # PGVector (PGVector)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **`distance` 成为保留元数据键**：`PgVectorStore` 把计算出的相似度距离写入文档元数据 `distance`（`DocumentMetadata.DISTANCE`）；若文档自身已有 `distance` 键，不再覆盖而是保留原值并记录 `WARN`。请改用 `Document.getScore()`（返回 `1.0 - distance`）读取相似度；领域字段建议避开 `distance` 命名。
+> - 启动时先查找已存在的表再询问嵌入模型，且不校验声明为普通 `vector` 的列（向量维度改由存储决定）。
 
 本节带你完成把 PGvector `VectorStore` 配置为存储文档向量嵌入并执行相似度搜索的全过程。
 

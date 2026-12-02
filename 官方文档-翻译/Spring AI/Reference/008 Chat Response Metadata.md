@@ -10,7 +10,7 @@ status: 已完成
 
 # 聊天响应元数据 (Chat Response Metadata)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/usage-handling.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/usage-handling.html（Spring AI 2.1.0 Reference）
 
 使用 AI（例如 OpenAI 的 ChatGPT）会消耗资源，并产生由 AI 提供商根据通过 API 对 AI 发起的用量和请求而返回的指标。消耗通常表现为在特定时间段（例如每月）内发起的请求数或使用的 token 数，AI 提供商据此衡量消耗并重置限额。你注册时所选的 AI 提供商套餐会直接决定你的速率限制（Rate Limit）。例如，点击相应链接即可查阅 OpenAI 的[速率限制](https://platform.openai.com/docs/guides/rate-limits?context=tier-free)与[定价方案](https://openai.com/pricing#language-models)的详细信息。
 

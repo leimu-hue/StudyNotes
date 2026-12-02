@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,13 +10,25 @@ status: 已完成
 
 # Anthropic 模块迁移到官方 Java SDK (Migrating the Anthropic Module to the Official Java SDK)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/anthropic-migration.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/anthropic-migration.html（Spring AI 2.1.0 Reference）
 
 在 `2.0.0-M3` 中，`spring-ai-anthropic` 基于官方 `com.anthropic:anthropic-java` SDK 重写，取代了手写的 `RestClient` / `WebClient` 实现。此前的 `AnthropicApi` 类是一个 2,300 行、包含 47 个嵌套 DTO record 的文件。
 
 新模块是 SDK 之上的一层薄适配器，而不是一套并行的 API。Spring AI 的价值在于它自己的抽象——`ChatModel`、`ChatClient`、顾问器（Advisor）、可观测性、自动配置——以及那些跨提供商通用的特性。凡是 SDK 已经覆盖的关注点（缓存控制建模、流式、速率限制处理），旧模块的包装就被舍弃而不是继续保留，因此应用直接使用 SDK 的类型。这让暴露的表面积保持很小，并避免在 Anthropic 发布新版 SDK 时产生漂移。
 
 Maven 坐标、`spring-ai-starter-model-anthropic` Boot 启动器以及 `spring.ai.anthropic.*` 配置属性都没有变化。`ChatClient` API 没有变化。`ChatModel.call(Prompt)` 与 `ChatModel.stream(Prompt)` 保持原有签名。`AnthropicChatOptions` 保留所有既有字段，同时新增了用于技能（skills）、Web 搜索、服务层级（service tier）、推理地理区域（inference geo）以及结构化输出的字段。
+
+## Anthropic Java SDK 3.x (Anthropic Java SDK 3.x) — 2.1 新增
+
+Spring AI 现在使用 Anthropic Java SDK `3.4.0`，API 版本 `2026-10-21`。此次升级不需要额外的依赖版本变更。
+
+从 Java 配置和提示选项中移除 `temperature`、`topP` 和 `topK`，包括显式设置的默认值。移除对应的 `spring.ai.anthropic.chat.temperature`、`spring.ai.anthropic.chat.top-p` 和 `spring.ai.anthropic.chat.top-k` 属性，包括它们的旧版 `.options` 别名。Java 方法和 Boot 属性为兼容而保留并标记弃用。非 null 的采样值——无论设为模型默认值还是请求级覆盖——都会被丢弃，绝不会发送到 API。模型构造时，以及每个携带这些值的请求，都会记录一条列出被丢弃值的 `WARN` 日志。扩展思考（extended thinking）不再要求设置 `temperature(1.0)`。
+
+API 密钥现在使用 `Authorization: Bearer` 请求头，而不再使用 `X-Api-Key`。请更新依赖旧请求头的代理、请求拦截器和请求头白名单。覆盖认证的自定义拦截器现在必须替换 `Authorization`。
+
+直接调用 SDK 的代码必须使用 `addUserMessageOfContentBlockParams` 和 `addAssistantMessageOfContentBlockParams`，而不是对应的 `OfBlockParams` 方法。`MessageParam` 现在是按角色区分的消息类型的联合（union），其内容访问器使用 `contentBlockParams`、`asContentBlockParams` 和 `isContentBlockParams`。`HttpRequest.body()` 以及重命名后的 `RequestOptions.timeout()`、`RequestOptions.followRedirects()` 访问器返回 `Optional`。`HttpRequest` 的 builder 必须提供 base URL。
+
+上游变更参见 [Anthropic API 迁移指南](https://platform.claude.com/docs/en/api/migration-2026-10-21#java)。
 
 ## 变更内容 (What Changed)
 

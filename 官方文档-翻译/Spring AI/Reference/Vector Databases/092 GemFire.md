@@ -10,7 +10,7 @@ status: 已完成
 
 # GemFire (GemFire)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/gemfire.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/gemfire.html（Spring AI 2.1.0 Reference）
 
 本节将引导你配置 `GemFireVectorStore`，以存储文档嵌入并执行相似度搜索。
 

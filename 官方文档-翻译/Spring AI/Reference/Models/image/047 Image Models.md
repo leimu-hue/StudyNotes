@@ -10,7 +10,7 @@ status: 已完成
 
 # 图像模型 (Image Models)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/imageclient.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/imageclient.html（Spring AI 2.1.0 Reference）
 
 `Spring Image Model API` 被设计为一个简单且可移植的接口，用于与专门从事图像生成的各种 [AI Models](https://docs.spring.io/spring-ai/reference/api/concepts.html#_models) 进行交互，让开发者只需最少的代码改动就能在不同图像相关模型之间切换。
 这一设计与 Spring 的模块化和可互换性理念一致，确保开发者可以快速让应用适配与图像处理相关的不同 AI 能力。

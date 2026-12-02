@@ -10,7 +10,7 @@ status: 已完成
 
 # OpenAI 图像模型 (OpenAI Image)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/image/openai-image.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/image/openai-image.html（Spring AI 2.1.0 Reference）
 
 Spring AI 支持 OpenAI 的图像生成模型 DALL-E。
 

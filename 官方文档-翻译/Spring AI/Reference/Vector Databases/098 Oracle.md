@@ -10,7 +10,7 @@ status: 已完成
 
 # Oracle (Oracle)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/oracle.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/oracle.html（Spring AI 2.1.0 Reference）
 
 Oracle Database 23ai（23.4+）的 [AI Vector Search](https://docs.oracle.com/en/database/oracle/oracle-database/23/vecse/overview-ai-vector-search.html) 能力以 Spring AI `VectorStore` 的形式提供，帮助你存储文档向量嵌入并执行相似度搜索。当然，其他所有特性同样可用。
 

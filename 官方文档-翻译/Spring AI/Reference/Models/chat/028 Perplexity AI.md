@@ -10,7 +10,7 @@ status: 已完成
 
 # Perplexity AI 对话模型 (Perplexity AI)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/perplexity-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/perplexity-chat.html（Spring AI 2.1.0 Reference）
 
 [Perplexity AI](https://perplexity.ai/) 提供了一种独特的 AI 服务，将其语言模型与实时搜索能力集成在一起。它提供多种模型，并支持对话式 AI 的流式响应。
 

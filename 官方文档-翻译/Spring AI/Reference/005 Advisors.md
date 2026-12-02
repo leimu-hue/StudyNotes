@@ -1,6 +1,6 @@
 ---
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,13 @@ status: 已完成
 
 # Advisor API (Advisors API)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/advisors.html (Spring AI 2.0.2 Reference)
+> 原文：https://docs.spring.io/spring-ai/reference/api/advisors.html (Spring AI 2.1.0 Reference)
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **Guardrail 拒答会被标记**：`SafeGuardAdvisor` 的失败响应现在带 `GuardrailRefusal.FINISH_REASON`（`guardrailRefusal`）finish reason；`GuardrailRefusal.isRefusal(chatResponse)` 区分拒答与模型回答，`GuardrailRefusal.generation(text)` 用于自建 guardrail advisor。
+> - 拒答场景下 `ChatClient.entity(...)` 抛出 `GuardrailRefusalException`，`responseEntity(...)` 返回 null 实体；`StructuredOutputValidationAdvisor` 原样返回拒答（不校验、不重试）；`SemanticCacheAdvisor` 不缓存拒答。
+> - **对话记忆弃用**：`MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1 起弃用（3.0.0 移除），改用会话记忆（Session Memory）；对话键移至 `MemoryAdvisor.CONVERSATION_ID`；`getConversationId(context)` 从 `BaseChatMemoryAdvisor` 上移到 `MemoryAdvisor`；`VectorStoreChatMemoryAdvisor` 不被弃用。
 
 Spring AI 的 Advisors API 提供了一种灵活而强大的方式，用于拦截、修改和增强 Spring 应用中的 AI 交互。借助 Advisors API，开发者可以构建更复杂、可复用且可维护的 AI 组件。
 

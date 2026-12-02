@@ -10,7 +10,7 @@ status: 已完成
 
 # 简介 (Introduction)
 
-> 原文：https://docs.spring.io/spring-ai/reference/index.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/index.html（Spring AI 2.1.0 Reference）
 
 ![Spring AI Logo](https://docs.spring.io/spring-ai/reference/_images/spring_ai_logo_with_text.svg)
 

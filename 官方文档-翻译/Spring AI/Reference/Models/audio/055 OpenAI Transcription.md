@@ -10,7 +10,7 @@ status: 已完成
 
 # OpenAI 转录 (OpenAI Transcription)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/openai-transcriptions.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/openai-transcriptions.html（Spring AI 2.1.0 Reference）
 
 Spring AI 支持 [OpenAI 的 Transcription 模型](https://platform.openai.com/docs/api-reference/audio/createTranscription)。
 

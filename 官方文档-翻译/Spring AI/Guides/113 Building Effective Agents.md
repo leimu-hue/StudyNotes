@@ -10,7 +10,7 @@ status: 已完成
 
 # 构建高效 Agent (Building Effective Agents)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/effective-agents.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/effective-agents.html（Spring AI 2.1.0 Reference）
 
 在最近一份研究出版物 [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) 中，Anthropic 分享了关于构建高效大语言模型（LLM）Agent 的宝贵洞见。这份研究尤为有趣之处在于，它强调简洁性与可组合性（composability）优先于复杂框架。下面我们来看看这些原则如何使用 [Spring AI](https://docs.spring.io/spring-ai/reference/index.html) 转化为实际实现。
 

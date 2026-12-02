@@ -10,7 +10,7 @@ status: 已完成
 
 # Azure AI 搜索 (Azure AI Service)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/azure.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/azure.html（Spring AI 2.1.0 Reference）
 
 本节将带你配置 `AzureVectorStore`，使用 Azure AI 搜索服务存储文档嵌入并执行相似度搜索。
 

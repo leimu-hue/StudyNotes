@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 模式校验与自我纠错 (Schema Validation & Self-Correction)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output/validation.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/structured-output/validation.html（Spring AI 2.1.0 Reference）
 
 默认的 [[009 Structured Output|`.entity(...)`]] 调用只是**请求**（ask）模型生成与 schema 匹配的 JSON，而无法**强制**（force）它这么做。当模型返回一个多余字段、遗漏一个必需字段，或用散文把 JSON 包裹起来时，解析器就会抛出异常。
 
@@ -88,6 +88,13 @@ ActorsFilms films = chatClient.prompt()
 ```
 
 这在原生强制只部分生效的提供商边界场景中尤其有用——例如 Ollama 推理模型可能输出纯文本的推理轨迹而不是 JSON。参见“已知限制”（Known Limitations）。
+
+## 2.1 行为补充
+
+`StructuredOutputValidationAdvisor` 在以下情形不做校验、也不重试：
+
+- **原样返回非模型输出的响应**：工具调用，以及 guardrail advisor 的拒答。guardrail 用 `GuardrailRefusal.FINISH_REASON` finish reason 标记其拒答，此时 `entity(...)` 抛出携带拒答内容的 `GuardrailRefusalException`，而不是转换失败。详见 [[005 Advisors|Advisors]] 与 [[129 Tool Call Confirmation|工具调用确认]]。
+- **不重试被安全过滤器或模型拒答打断的响应**，因为校验错误并不是它无效的原因（参见 [[004 Chat Client API|Finish Reason 类别 (Finish Reason Categories)]]）。
 
 ## 相关笔记
 

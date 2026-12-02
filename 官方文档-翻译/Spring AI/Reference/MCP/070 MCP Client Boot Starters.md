@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,13 @@ status: 已完成
 
 # MCP 客户端启动器 (MCP Client Boot Starters)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **Modern 连接 (Modern Connections)**：连接可使用 2026-07-28（“modern”）协议修订版，相关属性：`spring.ai.mcp.client.streamable-http.connections.[name].protocol`、`client-scope`、`listen`，以及 `spring.ai.mcp.client.modern.call-timeout`、`spring.ai.mcp.client.modern.unreachable-cool-down`、`spring.ai.mcp.client.request-timeout`。
+> - modern 客户端创建时不联系服务端，因此 `spring.ai.mcp.client.initialized` 不适用；除非连接设置了 `listen=true`，启动时不会向 modern 服务端发送任何内容。
+> - 2.1 为 modern MCP 连接新增**异步客户端类型**（`spring.ai.mcp.client.type=ASYNC`，适用于非阻塞的响应式应用；默认仍为 `SYNC`）。
 
 Spring AI MCP（模型上下文协议）客户端启动器（MCP Client Boot Starter）为 Spring Boot 应用中的 MCP 客户端功能提供自动配置。它支持同步与异步两种客户端实现，并提供多种传输选项。
 

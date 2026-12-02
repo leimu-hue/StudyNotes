@@ -10,7 +10,7 @@ status: 已完成
 
 # 模型总览 (Models)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/index.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/index.html（Spring AI 2.1.0 Reference）
 
 ## 简介 (Introduction)
 

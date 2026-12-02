@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,15 @@ status: 已完成
 
 # Google GenAI 对话模型 (Google GenAI Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/google-genai-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/google-genai-chat.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **每个候选一个 `Generation`，消息部件有序**：thought → `ReasoningPart`，文本 → `TextPart`，函数调用 → `ToolCallPart`，内联数据 → `MediaPart`，服务端工具/可执行代码/代码执行结果/文件数据 → `UnknownPart`（回放时发回 Gemini 而非丢弃）。
+> - `includeThoughts` 下 thought 不再是带 `isThought` 元数据键的独立生成；`getResult()` 是整个候选，`ChatClient...content()` 返回回答而非第一个 thought；改用 `AssistantMessage.getReasoning()` 读取。
+> - **已移除**：`GoogleGenAiChatModel.THOUGHT_METADATA_KEY` 与 `isThought`（2.0.x 引入）已删除；携带该键的旧消息按普通文本回放。
+> - **已弃用**：`thoughtSignatures` 元数据列表仍会写入，但部件负载（thought 签名）才是事实来源。
+> - 流式分片携带响应 id 和带索引的局部部件（流式契约）。
 
 [Google GenAI API](https://ai.google.dev/gemini-api/docs) 让开发者可以通过 Gemini Developer API 或 Vertex AI 使用 Google 的 Gemini 模型来构建生成式 AI 应用。Google GenAI API 支持多模态提示作为输入，并输出文本或代码。多模态模型能够处理来自多种模态的信息，包括图像、视频和文本。例如，你可以把一盘饼干的照片发给模型，并让它给出这些饼干的配方。
 

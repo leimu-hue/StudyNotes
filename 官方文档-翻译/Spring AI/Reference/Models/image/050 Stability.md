@@ -10,7 +10,7 @@ status: 已完成
 
 # Stability 图像模型 (Stability)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/image/stabilityai-image.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/image/stabilityai-image.html（Spring AI 2.1.0 Reference）
 
 Spring AI 支持 Stability AI 的[文本到图像生成模型](https://platform.stability.ai/docs/api-reference#tag/v1generation)。
 

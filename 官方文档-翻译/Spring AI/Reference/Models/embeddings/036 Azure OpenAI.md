@@ -10,7 +10,7 @@ status: 已完成
 
 # Azure OpenAI 嵌入 (Azure OpenAI Embeddings)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/azure-openai-embeddings.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/azure-openai-embeddings.html（Spring AI 2.1.0 Reference）
 
 自 Spring AI `2.0.0-M5` 起，应使用 [[042 OpenAI|OpenAI Embeddings]] 来访问部署在 Azure / Microsoft Foundry 上的 OpenAI 模型。
 

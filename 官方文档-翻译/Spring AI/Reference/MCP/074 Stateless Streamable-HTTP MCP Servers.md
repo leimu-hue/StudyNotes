@@ -10,7 +10,7 @@ status: 已完成
 
 # 无状态 Streamable-HTTP MCP 服务端 (Stateless Streamable-HTTP MCP Servers)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-stateless-server-boot-starter-docs.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-stateless-server-boot-starter-docs.html（Spring AI 2.1.0 Reference）
 
 无状态 Streamable-HTTP MCP 服务端面向简化部署场景，请求之间不维护会话状态。这类服务端非常适合微服务架构和云原生部署。
 

@@ -10,7 +10,7 @@ status: 已完成
 
 # VertexAI 文本嵌入 (VertexAI Text Embedding)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/vertexai-embeddings-text.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/vertexai-embeddings-text.html（Spring AI 2.1.0 Reference）
 
 Vertex AI 支持两类嵌入模型：文本与多模态。本文介绍如何使用 Vertex AI 的 [文本嵌入 API](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api) 创建文本嵌入。
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,14 @@ status: 已完成
 
 # DeepSeek 对话模型 (DeepSeek Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/deepseek-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/deepseek-chat.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **`DeepSeekChatModel` 基于消息部件构建消息**：`reasoning_content` → `ReasoningPart`，content → `TextPart`，工具调用 → `ToolCallPart`；聊天前缀补全标志改为元数据条目 `DeepSeekChatModel.PREFIX_METADATA_KEY`（`deepseek.prefix`），只在提示的最后一条消息上生效。
+> - 流式响应现在保留推理：聚合后的消息持有 `ReasoningPart` 并以 `reasoning_content` 回放（思考模式下 DeepSeek 要求携带工具的请求每条助手消息都如此）。
+> - **已弃用**：`DeepSeekAssistantMessage`（仍返回以兼容强制类型转换）；`reasoningContent(...)`/`prefix(...)` 等访问器改为视图。**已移除**：`prefixAssistantMessage(...)` 工厂方法。
+> - **流式改经 `DeepSeekApi.chatCompletionStreamRaw`**：覆盖/打桩 `chatCompletionStream` 的子类或测试 mock 不再生效，需改为 `chatCompletionStreamRaw`，否则流式会 NPE。
 
 Spring AI 支持 DeepSeek 提供的多种 AI 语言模型。你可以与 DeepSeek 语言模型交互，并基于 DeepSeek 模型构建多语言对话助手。
 

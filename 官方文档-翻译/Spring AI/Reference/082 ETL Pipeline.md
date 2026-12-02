@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,12 @@ status: 已完成
 
 # ETL 管道 (ETL Pipeline)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **`TokenTextSplitter` 新增可选的块重叠**：`TokenTextSplitter.builder().withChunkOverlap(int)` 让每个块以上一个块的最后若干 token 开头，块边界附近的文本至少在某个块中完整。默认重叠为 `0`（行为不变）；重叠必须 ≥ 0 且小于块大小；覆盖 `doSplit(String, int)` 的子类需改调 `doSplit(String, int, int)` 才能生效。
+> - **（2.0.3）`TikaDocumentReader` 文本提取上限**：最多提取 `DEFAULT_MAX_CHARACTERS`（10,000,000）字符，超出抛 `IllegalStateException`；可传显式上限或 `-1` 恢复旧行为。
 
 提取、转换和加载（Extract, Transform, and Load，ETL）框架是检索增强生成（RAG）用例中数据处理的骨干。
 

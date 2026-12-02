@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,14 @@ status: 已完成
 
 # Anthropic 对话模型 (Anthropic Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/anthropic-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/anthropic-chat.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]] 与 [[115 Anthropic Migration|Anthropic 迁移]]）：
+>
+> - **Anthropic Java SDK 3.x**：模块改用 Java SDK `3.4.0`、API 版本 `2026-10-21`；从模型默认值/请求选项中移除 `temperature`、`topP`、`topK`（对应属性 `spring.ai.anthropic.chat.temperature`/`top-p`/`top-k` 已弃用，传入的采样值会被丢弃并记录 `WARN`）；API 密钥改用 `Authorization: Bearer`（不再是 `X-Api-Key`）。
+> - **Thinking 作为单次生成的 `ReasoningPart` 返回**：thinking/redacted thinking 不再是独立 `Generation`，改从 `getResult().getOutput().getReasoning()` 读取；`AnthropicAssistantMessage` 与 `anthropicThinkingContents` 元数据已移除；未建模的服务端工具块变为 `UnknownPart` 而非丢弃。
+> - 回放时签名的 thinking 块保留在其解释的工具调用之前；其他提供商产生的推理不回放。
+> - 流式分片的 `thinking`/`thinkingText`/`signature`/`data` 元数据键已弃用（保留一个版本），改读分片部件。
 
 Spring AI 通过官方 [Anthropic Java SDK](https://github.com/anthropics/anthropic-sdk-java) 支持 Anthropic 的 Claude 模型，可经由 Anthropic 的 API 访问 Claude。
 

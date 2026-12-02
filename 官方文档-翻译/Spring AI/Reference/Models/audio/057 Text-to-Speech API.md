@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 文本转语音 API (Text-to-Speech API)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/audio/speech.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/audio/speech.html（Spring AI 2.1.0 Reference）
 
 Spring AI 通过 `TextToSpeechModel` 和 `StreamingTextToSpeechModel` 接口为文本转语音（TTS）提供了统一的 API。这让你可以编写在不同 TTS 提供商之间均可工作的可移植代码。
 
@@ -351,6 +351,10 @@ public class FlexibleNarrationService {
 ## 提供商特定功能 (Provider-Specific Features)
 
 尽管共享接口提供了可移植性，但每个提供商也通过提供商特定的选项类（例如 `OpenAiAudioSpeechOptions`、`ElevenLabsSpeechOptions`）提供特定功能。这些类实现了 `TextToSpeechOptions` 接口，同时增加了提供商特定的能力。
+
+## 2.1 变更提示
+
+官方文档新增了 **Google GenAI Text-To-Speech API** 页面并列入本页的实现列表（该页尚未翻译）。
 
 ## 相关笔记
 

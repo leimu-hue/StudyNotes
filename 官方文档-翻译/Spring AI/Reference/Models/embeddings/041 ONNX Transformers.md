@@ -10,7 +10,7 @@ status: 已完成
 
 # ONNX Transformers 嵌入 (ONNX Transformers)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/onnx.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/embeddings/onnx.html（Spring AI 2.1.0 Reference）
 
 `TransformersEmbeddingModel` 是一个 `EmbeddingModel` 实现，它使用选定的 [sentence transformer](https://www.sbert.net/) 在本地计算[句子嵌入（sentence embeddings）](https://www.sbert.net/examples/applications/computing-embeddings/README.html#sentence-embeddings-with-transformers)。
 

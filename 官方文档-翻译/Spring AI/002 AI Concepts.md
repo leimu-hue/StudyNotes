@@ -10,7 +10,7 @@ status: 已完成
 
 # AI 概念 (AI Concepts)
 
-> 原文：https://docs.spring.io/spring-ai/reference/concepts.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/concepts.html（Spring AI 2.1.0 Reference）
 
 本节介绍 Spring AI 使用的核心概念。建议仔细阅读，以理解 Spring AI 的实现理念。
 

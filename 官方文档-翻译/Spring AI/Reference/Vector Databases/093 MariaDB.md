@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # MariaDB (MariaDB)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/mariadb.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/mariadb.html（Spring AI 2.1.0 Reference）
 
 本节将引导你配置 `MariaDBVectorStore`，以存储文档嵌入并执行相似度搜索。
 
@@ -278,6 +278,16 @@ if (nativeClient.isPresent()) {
 ```
 
 原生客户端让你可以使用 MariaDB 特有的功能与操作，这些可能并未通过 `VectorStore` 接口暴露出来。
+
+## Upsert 支持 (Upsert support) — 2.1 新增
+
+`MariaDBVectorStore` 实现了 `upsert(List<EmbeddedDocument>)`，因此你可以把文档连同在别处计算的嵌入向量一起写入，而不必让存储做嵌入。再次写入相同 id 会替换已有行的内容、元数据和嵌入向量，因此用稳定 id 重跑不会产生重复。
+
+- id 列是 `UUID`，因此 id 必须是 UUID。
+- 向量维度取自配置的 `dimensions`，或从已有嵌入列的 `VECTOR(n)` 类型读取，因此不会调用嵌入模型。
+- 对带向量索引的表的并发写入可能因 MariaDB 死锁错误失败（即使 id 不同），请重试此类失败的写入。
+
+详见 [[084 Vector Databases|写入用户提供的嵌入向量 (Writing User-Supplied Embeddings)]]。
 
 ## 相关笔记
 

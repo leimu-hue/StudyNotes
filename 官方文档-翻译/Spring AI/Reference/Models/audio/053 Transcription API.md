@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # 语音转录 API (Transcription API)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/audio/transcriptions.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/audio/transcriptions.html（Spring AI 2.1.0 Reference）
 
 Spring AI 通过 `TranscriptionModel` 接口提供了统一的语音转文本（Speech-to-Text）转录 API。这让你可以编写在不同转录提供商之间均可工作的可移植代码。
 
@@ -112,6 +112,10 @@ public class TranscriptionService {
 尽管共享接口提供了可移植性，但每个提供商也通过提供商特定的选项类（例如 `OpenAiAudioTranscriptionOptions`）提供特定功能。这些类实现了 `AudioTranscriptionOptions` 接口，同时增加了提供商特定的能力。
 
 关于提供商特定功能的详细信息，请参阅各个提供商的文档页面。
+
+## 2.1 变更提示
+
+官方文档新增了 **Google GenAI Transcription API** 页面并列入本页的实现列表（该页尚未翻译）。
 
 ## 相关笔记
 

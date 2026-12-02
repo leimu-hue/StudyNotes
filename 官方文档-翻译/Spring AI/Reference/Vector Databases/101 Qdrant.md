@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,9 @@ status: 已完成
 
 # Qdrant (Qdrant)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/qdrant.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/vectordbs/qdrant.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**：新增 `dimensions` builder 选项与 `spring.ai.vectorstore.qdrant.dimensions` 配置属性，向量宽度改由存储侧（配置或已有索引）决定，不再询问嵌入模型；支持 `VectorStore.upsert(...)` 与预计算查询向量搜索。详见 [[114 Upgrade Notes|升级说明]]。
 
 本节带你完成把 Qdrant `VectorStore` 配置为存储文档向量嵌入并执行相似度搜索的全过程。
 

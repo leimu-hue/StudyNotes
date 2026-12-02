@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,14 @@ status: 已完成
 
 # Ollama 对话模型 (Ollama Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html（Spring AI 2.1.0 Reference）
+
+> ⚠️ **2.1 变更提示**（详见 [[114 Upgrade Notes|升级说明]]）：
+>
+> - **`OllamaChatModel` 基于消息部件构建消息**：thinking → `ReasoningPart`，content → `TextPart`，工具调用 → `ToolCallPart`；带推理部件的助手消息会带着思考内容发回 Ollama（此前不发回），思考模型在工具调用多轮之间可见此前推理。
+> - 空的 thinking/content 不产生部件（带工具调用的响应前面不再有空文本部件）；推理改从 `getResult().getOutput().getReasoning()` 读取。
+> - 流中 thinking/content 增量是带索引的局部部件，由 `MessageAggregator` 拼接；Ollama 整体发送的工具调用是完整部件；多个推理部件以换行拼接发回；带负载的推理（如其他提供商签名/加密）不发送给 Ollama。
+> - **已弃用**：消息/生成元数据中的 `thinking` 条目。
 
 借助 [Ollama](https://ollama.ai/)，你可以在本地运行各种大语言模型（LLM）并由其生成文本。
 Spring AI 通过 `OllamaChatModel` API 支持 Ollama 的对话补全能力。

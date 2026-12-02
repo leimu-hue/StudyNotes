@@ -10,7 +10,7 @@ status: 已完成
 
 # Groq 对话模型 (Groq Chat)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/chat/groq-chat.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/chat/groq-chat.html（Spring AI 2.1.0 Reference）
 
 [Groq](https://groq.com/) 是一个基于 LPU™ 的极速 AI 推理引擎，支持多种 [AI 模型](https://console.groq.com/docs/models)，支持 `Tool/Function Calling`（工具/函数调用），并暴露一个与 `OpenAI API` 兼容的端点。
 

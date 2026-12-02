@@ -10,7 +10,7 @@ status: 已完成
 
 # 多模态 API (Multimodality API)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/multimodality.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/multimodality.html（Spring AI 2.1.0 Reference）
 
 > “所有自然联系的事物，都应当结合在一起进行教学”——John Amos Comenius（约翰·阿摩司·康米纽斯），《世界图解》(Orbis Sensualium Pictus)，1658 年
 

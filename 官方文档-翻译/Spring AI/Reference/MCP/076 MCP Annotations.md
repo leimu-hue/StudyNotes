@@ -1,6 +1,6 @@
 ---
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-02
 tags:
   - spring-ai
   - java
@@ -10,7 +10,7 @@ status: 已完成
 
 # MCP 注解 (MCP Annotations)
 
-> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-overview.html（Spring AI 2.0.2 Reference）
+> 原文：https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-overview.html（Spring AI 2.1.0 Reference）
 
 Spring AI MCP 注解模块为 Java 中的[模型上下文协议（MCP）](https://github.com/modelcontextprotocol/spec)服务端和客户端提供基于注解的方法处理机制。它通过整洁的声明式方式、使用 Java 注解，简化了 MCP 服务端方法与客户端处理器的创建和注册。
 
@@ -152,6 +152,10 @@ public class LoggingHandler {
 - [[070 MCP Client Boot Starters|MCP 客户端启动器]]
 - [[071 MCP Server Boot Starters|MCP 服务端启动器]]
 - [模型上下文协议规范](https://modelcontextprotocol.github.io/specification/)
+
+## 2.1 变更提示
+
+客户端注解既服务旧版连接，也服务使用 MCP 2026-07-28（“modern”）协议修订版的连接，参见 [[070 MCP Client Boot Starters|Modern Connections]] 与 [[130 Modern MCP Server Boot Starters|Modern MCP 服务端]]。
 
 ## 相关笔记
 
