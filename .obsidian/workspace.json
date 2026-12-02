@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Java/构建工具/Maven/Scope介绍.md",
+                "file": "Web/React/react-components.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Scope介绍"
+              "title": "react-components"
             }
           }
         ]
@@ -202,8 +202,11 @@
   },
   "active": "b2c1f1ee304e0abc",
   "lastOpenFiles": [
-    "Java/Versions/Java 9 Features.md",
+    "官方文档-翻译/Spring AI/002 AI Concepts.md",
+    "官方文档-翻译/Spring AI/001 Introduction.md",
     "Java/构建工具/Maven/Scope介绍.md",
+    "官方文档-翻译/Spring AI/000 Spring AI 文档目录.md",
+    "Java/Versions/Java 9 Features.md",
     "Java/构建工具/Maven",
     "Java/构建工具",
     "Tools/review/Open-Code-Review.md",
@@ -218,10 +221,7 @@
     "官方文档-翻译/Spring AI/Guides/109 Getting Started with MCP.md",
     "官方文档-翻译/Spring AI/114 Upgrade Notes.md",
     "官方文档-翻译/Spring AI/003 Getting Started.md",
-    "官方文档-翻译/Spring AI/002 AI Concepts.md",
     "官方文档-翻译/Spring AI/Reference/Structured Output/009 Structured Output.md",
-    "官方文档-翻译/Spring AI/001 Introduction.md",
-    "官方文档-翻译/Spring AI/000 Spring AI 文档目录.md",
     "官方文档-翻译/Spring AI/Reference/Models/embeddings/041 ONNX Transformers.md",
     "官方文档-翻译/Spring AI/Reference/Models/embeddings/040 Ollama.md",
     "官方文档-翻译/Spring AI/Reference/Models/embeddings/039 OCI GenAI.md",
