@@ -16,6 +16,7 @@ status: 已完成
 ## 一句话结论
 
 pnpm 通过**全局内容寻址存储 + 硬链接**节省磁盘空间、提升安装速度，并默认采用**严格依赖结构**；npm 采用传统**扁平化 `node_modules`**，兼容性更广，但会隐藏未声明的依赖问题。
+可以使用 `pnpm install --registry=https://registry.npmmirror.com` 来指定镜像下载依赖
 
 ## 一、磁盘占用与安装速度
 
