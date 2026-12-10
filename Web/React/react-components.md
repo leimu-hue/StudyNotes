@@ -10,11 +10,11 @@ React 应用由**组件（Component）** 组合而成。理解 React 的关键�
 
 下面三张图分别对应这三件事：
 
-| 主题     | 图示                                          |
-| ------ | ------------------------------------------- |
-| 组件分类   | ![组件分类树](diagrams/react-component-tree.svg) |
-| 请求生命周期 | ![请求生命周期](diagrams/react-data-fetching.svg) |
-| 状态管理层级 | ![状态管理层级](diagrams/react-state-layers.svg)  |
+| 主题     | 图示                                          |     |
+| ------ | ------------------------------------------- | --- |
+| 组件分类   | ![组件分类树](diagrams/react-component-tree.svg) |     |
+| 请求生命周期 | ![请求生命周期](diagrams/react-data-fetching.svg) |     |
+| 状态管理层级 | ![状态管理层级](diagrams/react-state-layers.svg)  |     |
 
 ---
 

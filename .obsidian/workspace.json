@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "d0a5230af28c4da0",
+        "id": "5a17255329bc86de",
         "type": "tabs",
         "children": [
           {
-            "id": "b2c1f1ee304e0abc",
+            "id": "dc4eda5b405cd61c",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Web/测试/vitest.md",
+                "file": "Web/HTML/关于 DOCTYPE.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "vitest"
+              "title": "关于 DOCTYPE"
             }
           }
         ]
@@ -200,14 +200,21 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "1d67f98efb634b36",
+  "active": "dc4eda5b405cd61c",
   "lastOpenFiles": [
-    "Web/构建工具/pnpm.md",
-    "Web/测试/vitest.md",
-    "Web/测试",
+    "Web/HTML/盒模型.md",
+    "Web/HTML/关于 DOCTYPE.md",
+    "Web/HTML",
     "Web/React/React Compiler.md",
     "Web/React/react-components.md",
+    "Web/React/diagrams/react-component-tree.svg",
+    "Web/React/diagrams/react-state-layers.svg",
+    "Web/React/diagrams/react-data-fetching.svg",
     "AGENTS.md",
+    "Books/Agent/AI-Agents-in-Depth-zh-CN.pdf",
+    "Web/测试/vitest.md",
+    "Web/构建工具/pnpm.md",
+    "Web/测试",
     "官方文档-翻译/Spring AI/114 Upgrade Notes.md",
     "官方文档-翻译/Spring AI/001 Introduction.md",
     "官方文档-翻译/Spring AI/Reference/Vector Databases/sed7XAU6o",
@@ -217,8 +224,6 @@
     "官方文档-翻译/Spring AI/Reference/Structured Output/sedZMn9lr",
     "官方文档-翻译/Spring AI/Reference/Structured Output/sedmVnn2Q",
     "官方文档-翻译/Spring AI/Reference/Models/moderation/sedXjuzOl",
-    "官方文档-翻译/Spring AI/Reference/Models/image/sedrYCvj6",
-    "官方文档-翻译/Spring AI/Reference/Models/image/sedM4Ceeo",
     "官方文档-翻译/Spring AI/Reference/MCP/130 Modern MCP Server Boot Starters.md",
     "官方文档-翻译/Spring AI/Reference/Models/chat/131 OpenAI Responses API.md",
     "官方文档-翻译/Spring AI/Reference/Tool Calling/129 Tool Call Confirmation.md",
@@ -236,11 +241,6 @@
     "官方文档-翻译/Spring AI/Reference/Session Memory/117 Session Concepts.md",
     "官方文档-翻译/Spring AI/Reference/Session Memory/116 Session Memory.md",
     "官方文档-翻译/Spring AI/003 Getting Started.md",
-    "官方文档-翻译/Spring AI/002 AI Concepts.md",
-    "Java/构建工具/Maven/Scope介绍.md",
-    "Web/React/diagrams/react-state-layers.svg",
-    "Web/React/diagrams/react-data-fetching.svg",
-    "Web/React/diagrams/react-component-tree.svg",
     "diagrams/react-state-layers.svg",
     "diagrams/react-data-fetching.svg",
     "diagrams/react-component-tree.svg",
